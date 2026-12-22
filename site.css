@@ -150,7 +150,14 @@ h1{font-size:clamp(2.9rem,7.6vw,7.2rem);line-height:.92;font-weight:700;font-str
 @view-transition{navigation:auto}
 
 /* WinBall */
-.ballrow{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,.9fr);gap:clamp(24px,4vw,60px);align-items:center}
+.ballrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
+.ballrow.two{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);margin-top:clamp(44px,5vw,72px)}
+a.clay{display:inline-grid;place-items:center;justify-self:start;text-decoration:none;text-align:center}
+.pitch{margin-top:clamp(40px,5vw,72px)}
+.pitch img{width:100%;aspect-ratio:2.54;object-fit:cover;clip-path:polygon(6% 0,100% 0,94% 100%,0 100%)}
+.pitch figcaption{margin-top:12px;text-align:center;font-weight:600}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,24px);margin-top:clamp(24px,3vw,40px)}
+.trio img{border-color:#fff}
 .app{width:clamp(110px,15vw,190px);border-radius:24%;box-shadow:0 0 0 5px #fff}
 .player{background:#fff;color:#12315f;border-radius:26px;padding:20px}
 .player p{font-weight:600;padding:0 8px 8px}
@@ -166,7 +173,8 @@ h1{font-size:clamp(2.9rem,7.6vw,7.2rem);line-height:.92;font-weight:700;font-str
 /* Contact and footer */
 .w,.s{padding-top:calc(var(--scan) + clamp(56px,7vw,110px))}
 .w h2,.s h2{margin:0;font-size:clamp(3rem,9vw,8rem);line-height:.92;font-weight:700;font-stretch:84%;letter-spacing:-.02em}
-.ballrow .copy{gap:16px}
+.ballrow .copy{gap:20px}
+.w .big{max-width:27em}
 .s .in{display:grid;gap:24px}
 .s .big{max-width:32em}
 .mail{justify-self:start;font-size:clamp(1.6rem,7.4vw,6.6rem);line-height:1.15;font-weight:700;font-stretch:84%;text-decoration-thickness:.07em;text-underline-offset:.14em}
@@ -201,7 +209,9 @@ h1{font-size:clamp(2.9rem,7.6vw,7.2rem);line-height:.92;font-weight:700;font-str
   #comb .lead{grid-column:1/-1;text-align:center;justify-items:center;margin-inline:auto;padding-bottom:10px}
 }
 @media(max-width:820px){
-  .duo,.ballrow,.rows .copy{grid-template-columns:minmax(0,1fr)}
+  .duo,.ballrow,.ballrow.two,.rows .copy{grid-template-columns:minmax(0,1fr)}
+  .trio{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;padding:4px var(--gut) 14px;scroll-padding:var(--gut)}
+  .trio li{flex:0 0 min(78vw,420px);scroll-snap-align:start}
   .ballrow{justify-items:start}
   .player{width:100%}
   .bento{grid-template-columns:minmax(0,1fr);width:100%}
@@ -225,6 +235,7 @@ h1{font-size:clamp(2.9rem,7.6vw,7.2rem);line-height:.92;font-weight:700;font-str
   .card{overflow:clip;overflow-clip-margin:0}
   .cast .card{overflow-x:clip;overflow-y:visible;clip-path:inset(-40px 0 0)}
   .game{--scan:60px}
+  .pitch{width:100%}.pitch img{clip-path:polygon(0 0,100% 4%,100% 100%,0 96%)}
   #pit{min-height:680px}
   #comb{grid-template-columns:minmax(0,1fr)}
   .toy{padding-bottom:0}
