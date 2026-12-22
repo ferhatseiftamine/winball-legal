@@ -3,270 +3,213 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Scanlyne — Independent games & apps studio</title>
-<meta name="description" content="Scanlyne is an independent studio that designs, builds, and ships its own mobile games and apps. First game: WinBall.">
-<meta name="theme-color" content="#09090b">
-<meta property="og:title" content="Scanlyne">
-<meta property="og:description" content="An independent studio building its own games and apps.">
+<title>Scanlyne | Mobile games</title>
+<meta name="description" content="Scanlyne is an independent studio making mobile games: Zomplunk, Marblemau, Combobble and WinBall. Try a small piece of each one here.">
+<meta name="theme-color" content="#2a0a63">
+<link rel="canonical" href="https://scanlyne.dev/">
+<meta property="og:title" content="Scanlyne: three new games are on the way">
+<meta property="og:description" content="Zomplunk, Marblemau and Combobble. Puzzle games for Android that play offline.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://scanlyne.dev">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect x='1' y='1' width='24' height='24' rx='7' fill='%2309090b'/%3E%3Cpath d='M7 9.5h12' stroke='%23eceef1' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M7 13h12' stroke='%23ffb300' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M7 16.5h8' stroke='%23eceef1' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css">
+<meta property="og:url" content="https://scanlyne.dev/">
+<meta property="og:image" content="https://scanlyne.dev/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/icon.png">
+<link rel="preload" href="/assets/fredoka.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/site.css">
 </head>
 <body>
+<a class="skip" href="#games">Skip to the games</a>
 
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="/" aria-label="Scanlyne home">
-      <img class="brand-logo" src="/assets/scanlyne-logo.png" alt="Scanlyne" width="984" height="190">
-    </a>
-    <nav class="nav" aria-label="Primary">
-      <a href="#work">Work</a>
-      <a href="#studio">Studio</a>
-      <a class="mono contact-link" href="mailto:support@scanlyne.dev">Contact</a>
-    </nav>
-  </div>
+<header class="top">
+  <a class="logo" href="/" aria-label="Scanlyne home"><img src="/assets/scanlyne-logo.png" alt="Scanlyne" width="984" height="190"></a>
+  <nav aria-label="Main">
+    <a href="#zomplunk" style="--on:var(--lime)"><img src="/assets/zomplunk/icon.webp" alt="" width="112" height="112"><span>Zomplunk</span></a>
+    <a href="#marblemau" style="--on:var(--gold)"><img src="/assets/marblemau/icon.webp" alt="" width="112" height="112"><span>Marblemau</span></a>
+    <a href="#combobble" style="--on:var(--sky)"><img src="/assets/combobble/icon.webp" alt="" width="112" height="112"><span>Combobble</span></a>
+    <a href="#winball" style="--on:#fff"><img src="/assets/winball-small.webp" alt="" width="112" height="112"><span>WinBall</span></a>
+  </nav>
 </header>
 
 <main>
-  <!-- Hero -->
-  <section class="hero">
-    <div class="wrap">
-      <img class="hero-logo reveal" data-d="1" src="/assets/scanlyne-logo.png" alt="Scanlyne" width="984" height="190">
-      <p class="eyebrow reveal" data-d="2">Independent studio</p>
-      <h1 class="display reveal" data-d="2">An independent studio building its own games and apps.</h1>
-      <p class="lead reveal" data-d="3">Scanlyne designs, builds, and ships mobile products end to end. We are small on purpose, and we care about how things feel. Our first game, WinBall, is on the way.</p>
-      <div class="hero-cta reveal" data-d="4">
-        <a class="btn btn-primary" href="#work">See what we're building <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" href="mailto:support@scanlyne.dev">Get in touch</a>
+<section class="hero" id="games">
+  <div class="say">
+    <h1>Three new games are on the way.</h1>
+    <p>Scanlyne is a small independent studio. We make our own mobile games, start to finish. Pick one and try a piece of it right here.</p>
+  </div>
+  <div class="cast">
+    <a class="card zom" href="#zomplunk">
+      <span class="ground"></span>
+      <img class="who" src="/assets/zomplunk/pip.webp" alt="Pip, a survivor in an orange jacket, waving" width="591" height="900">
+      <img class="name" src="/assets/zomplunk/logo.webp" alt="Zomplunk" width="760" height="526">
+    </a>
+    <a class="card mau" href="#marblemau">
+      <span class="ground"></span>
+      <img class="who" src="/assets/marblemau/mau.webp" alt="Mau, a black cat with a golden headdress" width="900" height="831">
+      <img class="name" src="/assets/marblemau/logo.webp" alt="Marblemau" width="900" height="275">
+    </a>
+    <a class="card com" href="#combobble">
+      <span class="ground"></span>
+      <img class="who" src="/assets/combobble/mim.webp" alt="Mim, a small bee queen with a honey dipper" width="703" height="900">
+      <img class="name" src="/assets/combobble/logo.webp" alt="Combobble" width="760" height="448">
+    </a>
+  </div>
+</section>
+
+<section class="game z" id="zomplunk">
+  <div class="scene" id="pit">
+    <canvas aria-hidden="true"></canvas>
+    <div class="lead">
+      <h2><img src="/assets/zomplunk/logo.webp" alt="Zomplunk" width="760" height="526"></h2>
+      <p class="big">Pip is leaning on the last door in town. Behind it is a shaft full of zombies. Behind Pip, spikes.</p>
+      <button class="clay" id="hatch" type="button">Open the hatch</button>
+      <p class="note" id="pitsay" role="status">Poke them, or let them drop.</p>
+    </div>
+  </div>
+  <div class="bento">
+    <figure class="film">
+      <video controls playsinline preload="none" poster="/assets/zomplunk/film.webp" width="540" height="960" aria-label="Opening film of Zomplunk">
+        <source src="/assets/zomplunk/film.mp4" type="video/mp4">
+      </video>
+      <figcaption>How Pip got stuck. The opening film, 18 seconds, with sound.</figcaption>
+    </figure>
+    <div class="tile">
+      <p class="big">Line up three to dig a hole in the wall below. Every hole lets the horde slump into it. Reach the hatch and they all go down.</p>
+      <ul class="facts">
+        <li>Nine kinds of walls, with lava, broken pipes, lifts and cats to free</li>
+        <li>New levels keep coming after the story ends</li>
+        <li>Everything is modelled like a clay film, and nobody gets hurt</li>
+      </ul>
+      <p class="when">Coming to Android. No ads, no purchases, plays offline.</p>
+    </div>
+    <ul class="shots" tabindex="0" aria-label="Pictures from Zomplunk">
+      <li><img src="/assets/zomplunk/fall.webp" alt="The horde pours through a dug tunnel" width="540" height="960" loading="lazy"><span>Dig, and they fall</span></li>
+      <li><img src="/assets/zomplunk/lava.webp" alt="Lava flows through the wall" width="540" height="960" loading="lazy"><span>Lead the lava</span></li>
+      <li><img src="/assets/zomplunk/pipes.webp" alt="Water runs through joined pipes" width="540" height="960" loading="lazy"><span>Join the pipes</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="game m" id="marblemau">
+  <div class="scene" id="chain">
+    <div class="lead">
+      <h2><img src="/assets/marblemau/logo.webp" alt="Marblemau" width="900" height="275" loading="lazy"></h2>
+      <p class="big">Every night Apep, the marble serpent, comes to swallow the sun. Only Mau stands in his way.</p>
+      <p class="note" id="chainsay" role="status">Tap Mau to shoot the heart.</p>
+    </div>
+    <img class="apep" src="/assets/marblemau/apep.webp" alt="Apep, a serpent made of marbles" width="760" height="615" loading="lazy">
+    <div class="rail" aria-hidden="true"></div>
+    <button class="crown" id="shoot" type="button" aria-label="Shoot the heart marble">
+      <img class="cat lean" src="/assets/marblemau/mau.webp" alt="" width="900" height="831" loading="lazy">
+    </button>
+  </div>
+  <div class="in duo">
+    <div class="copy">
+      <p class="big">Aim from Mau’s crown and match three before Apep reaches the sun gate. Pick the right spot and one shot clears twice.</p>
+      <ul class="facts">
+        <li>20 hand-built levels from Temple Grove to Ember Peak, then new trails without end</li>
+        <li>A daily puzzle you can take your time over</li>
+        <li>Relaxed pace slows Apep down whenever you like</li>
+      </ul>
+      <p class="when">Coming to Android. No ads, no purchases, plays offline.</p>
+    </div>
+    <ul class="shots fan" tabindex="0" aria-label="Pictures from Marblemau">
+      <li><img src="/assets/marblemau/kittens.webp" alt="Kittens caught between marbles" width="540" height="960" loading="lazy"><span>Free the kittens</span></li>
+      <li><img src="/assets/marblemau/combo.webp" alt="A double match on the first level" width="540" height="960" loading="lazy"><span>One shot, two matches</span></li>
+      <li><img src="/assets/marblemau/lightning.webp" alt="Lightning clears one color" width="540" height="960" loading="lazy"><span>Strike with lightning</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="game c" id="combobble">
+  <div class="scene" id="comb">
+    <img class="sky sun" src="/assets/combobble/sun.webp" alt="" width="260" height="294" loading="lazy">
+    <img class="sky cl1" src="/assets/combobble/cloud.webp" alt="" width="273" height="158" loading="lazy">
+    <img class="sky cl2" src="/assets/combobble/cloud2.webp" alt="" width="261" height="156" loading="lazy">
+    <div class="lead">
+      <h2><img src="/assets/combobble/logo.webp" alt="Combobble" width="760" height="448" loading="lazy"></h2>
+      <p class="big">The old queen moved out. She left a crown, an empty comb and Mim, who is one week old.</p>
+    </div>
+    <img class="mim lean" src="/assets/combobble/mim.webp" alt="Mim, the young bee queen" width="703" height="900" loading="lazy">
+    <div class="toy">
+      <div class="cells"></div>
+      <button class="wax" id="place" type="button" aria-label="Place the last piece of wax"><img src="/assets/combobble/pink.webp" alt="" width="216" height="216"></button>
+      <p class="note" id="combsay" role="status">One gap left. Tap the wax to close the ring.</p>
+    </div>
+    <div class="ledge" aria-hidden="true"></div>
+  </div>
+  <div class="in rows">
+    <div class="copy">
+      <p class="big">When six cells stand around one, the ring closes and all six go. What was in the middle decides the rest.</p>
+      <div>
+        <ul class="facts">
+          <li>280 levels through four seasons, more after that, and Endless</li>
+          <li>Rain, storms, snow and northern lights that answer to your moves</li>
+          <li>No timer. Hints are fireflies you find, never something you buy</li>
+        </ul>
+        <p class="when">Coming to Android. No ads, no purchases, plays offline.</p>
       </div>
     </div>
-  </section>
+    <ul class="fold" aria-label="Pictures from Combobble">
+      <li class="on"><button type="button"><img src="/assets/combobble/ring.webp" alt="A ring closes around a bee" width="540" height="960" loading="lazy"><span>Six around one</span></button></li>
+      <li><button type="button"><img src="/assets/combobble/storm.webp" alt="Mim under a leaf in a summer storm" width="540" height="960" loading="lazy"><span>Play through the storm</span></button></li>
+      <li><button type="button"><img src="/assets/combobble/autumn.webp" alt="An autumn comb with a hornet" width="540" height="960" loading="lazy"><span>Catch the hornet</span></button></li>
+      <li><button type="button"><img src="/assets/combobble/aurora.webp" alt="A frozen comb at night" width="540" height="960" loading="lazy"><span>Melt the frost</span></button></li>
+    </ul>
+  </div>
+</section>
 
-  <!-- Work -->
-  <section class="section" id="work">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">What we're building</p>
-        <h2 class="display">Currently in the workshop</h2>
-      </div>
-
-      <div class="work-list">
-        <article class="product">
-          <div class="thumb"><img src="/assets/winball.png" alt="WinBall app icon" width="76" height="76"></div>
-          <div class="pbody">
-            <div class="pname">WinBall <span class="chip">In development</span></div>
-            <p class="pdesc">Fast, physics-based arena football for Android. Quick matches, online and same-network multiplayer, and a lot of last-second goals.</p>
-          </div>
-          <span class="plink">Now in closed testing on Google Play</span>
-        </article>
-      </div>
-
-      <div class="more-note">
-        <span class="dot" aria-hidden="true"></span>
-        More games and apps are in early development. This page grows as they ship.
-      </div>
+<section class="game w" id="winball">
+  <div class="in ballrow">
+    <img class="app" src="/assets/winball.png" alt="WinBall app icon" width="256" height="256" loading="lazy">
+    <div class="copy">
+      <h2>WinBall</h2>
+      <p class="big">Fast arena football for Android, built on physics.</p>
+      <p>Quick matches, online or on the same network, and a lot of last-second goals. Now in closed testing on Google Play.</p>
     </div>
-  </section>
-
-
-  <!-- Studio -->
-  <section class="section" id="studio">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Studio</p>
-        <h2 class="display">How we work</h2>
-      </div>
-
-      <div class="approach">
-        <div class="cell">
-          <h3>Our own products</h3>
-          <p>We build and publish our own games and apps, not client work. The roadmap is ours to get right, and we answer to the people who play them.</p>
-        </div>
-        <div class="cell">
-          <h3>Small on purpose</h3>
-          <p>A small team moves quickly and keeps taste consistent. Fewer people means fewer compromises between the idea and what actually ships.</p>
-        </div>
-        <div class="cell">
-          <h3>The feel matters</h3>
-          <p>Controls, motion, and the small moments get the most attention. That is usually the difference between something you try once and something you keep.</p>
-        </div>
-      </div>
+    <div class="player" role="group" aria-label="WinBall soundtrack">
+      <p>Listen to the soundtrack</p>
+      <ol>
+        <li><button type="button" data-src="/assets/audio/winball-1.mp3"><i></i><span>WinBall Theme I</span><time>1:57</time></button></li>
+        <li><button type="button" data-src="/assets/audio/winball-2.mp3"><i></i><span>WinBall Theme II</span><time></time></button></li>
+        <li><button type="button" data-src="/assets/audio/winball-3.mp3"><i></i><span>WinBall Theme III</span><time></time></button></li>
+      </ol>
+      <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in the track" disabled>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- Contact -->
-  <section class="section" id="contact">
-    <div class="wrap">
-      <div class="contact">
-        <div>
-          <p class="eyebrow" style="margin-bottom:18px">Contact</p>
-          <h2 class="display">Have a question, or just want to say hello?</h2>
-        </div>
-        <a class="mailto" href="mailto:support@scanlyne.dev">support@scanlyne.dev</a>
-      </div>
-    </div>
-  </section>
+<section class="game s" id="contact">
+  <div class="in">
+    <h2>Say hello</h2>
+    <p class="big">We build and publish our own games, not client work, so we answer to the people who play them. That includes your email.</p>
+    <a class="mail" href="mailto:support@scanlyne.dev">support@scanlyne.dev</a>
+  </div>
+</section>
 </main>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a class="brand" href="/" aria-label="Scanlyne home">
-          <svg class="mark" width="24" height="24" viewBox="0 0 26 26" fill="none" aria-hidden="true">
-            <rect x="1.25" y="1.25" width="23.5" height="23.5" rx="7" stroke="currentColor" stroke-opacity="0.28"/>
-            <path d="M7 9.5h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            <path d="M7 13h12" stroke="#ffb300" stroke-width="2" stroke-linecap="round"/>
-            <path d="M7 16.5h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-          <span class="name">Scanlyne</span>
-        </a>
-        <p>An independent studio building its own games and apps.</p>
-      </div>
-      <div class="footer-cols">
-        <div class="footer-col">
-          <h4>Studio</h4>
-          <a href="#work">Work</a>
-          <a href="#studio">How we work</a>
-          <a href="mailto:support@scanlyne.dev">Contact</a>
-        </div>
-        <div class="footer-col">
-          <h4>Legal</h4>
-          <a href="/privacy">Privacy Policy</a>
-          <a href="/terms">Terms of Service</a>
-          <a href="/delete-account">Data &amp; deletion</a>
-        </div>
-      </div>
+<footer class="foot">
+  <div>
+    <div>
+      <img src="/assets/scanlyne-logo.png" alt="Scanlyne" width="984" height="190" loading="lazy">
+      <p>Independent mobile games.<br>Scanlyne is the developer name of Kokoro Studio LLC.<br>© 2026 Kokoro Studio LLC. All rights reserved.</p>
     </div>
-    <div class="footer-base">
-      <span>© 2026 Scanlyne. All rights reserved.</span>
-      <span class="mono">scanlyne.dev</span>
+    <div>
+      <b>Zomplunk, Marblemau, Combobble</b>
+      <a href="/zomplunk/privacy/">Zomplunk privacy</a>
+      <a href="/marblemau/privacy/">Marblemau privacy</a>
+      <a href="/combobble/privacy/">Combobble privacy</a>
+    </div>
+    <div>
+      <b>WinBall</b>
+      <a href="/privacy">Privacy policy</a>
+      <a href="/terms">Terms of service</a>
+      <a href="/delete-account">Data and deletion</a>
     </div>
   </div>
 </footer>
 
-<!-- Floating music player (follows scroll) -->
-<div class="aero-dock" id="aeroDock">
-  <button type="button" class="aero-bubble" aria-label="Open music player">
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M9 17V5l10-2v12" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="7" cy="17" r="2.4" fill="currentColor"/>
-      <circle cx="17" cy="15" r="2.4" fill="currentColor"/>
-    </svg>
-  </button>
-
-  <div class="aero" role="group" aria-label="Music player">
-    <button type="button" class="aero-min" aria-label="Minimize player">
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    </button>
-
-    <div class="aero-top">
-      <div class="aero-art" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none">
-          <path d="M9 17V5l10-2v12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="7" cy="17" r="2.4" fill="currentColor"/>
-          <circle cx="17" cy="15" r="2.4" fill="currentColor"/>
-        </svg>
-      </div>
-      <div class="aero-meta">
-        <div class="aero-title">WinBall Theme I</div>
-        <div class="aero-sub">WinBall OST</div>
-      </div>
-    </div>
-
-    <div class="aero-progress">
-      <div class="aero-trackbar"><div class="aero-fill"></div></div>
-      <div class="aero-times"><span class="aero-cur">0:00</span><span class="aero-dur">0:00</span></div>
-    </div>
-
-    <div class="aero-controls">
-      <button type="button" class="aero-btn sm" aria-label="Previous track">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h2v14H7z M20 5l-10 7 10 7z"/></svg>
-      </button>
-      <button type="button" class="aero-btn aero-play" aria-label="Play or pause">
-        <svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-        <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7z M13 5h4v14h-4z"/></svg>
-      </button>
-      <button type="button" class="aero-btn sm" aria-label="Next track">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 5h2v14h-2z M4 5l10 7-10 7z"/></svg>
-      </button>
-    </div>
-
-    <audio preload="metadata"></audio>
-  </div>
-</div>
-
-<script>
-(function () {
-  var p = document.querySelector('.aero');
-  if (!p) return;
-  var audio   = p.querySelector('audio');
-  var playBtn = p.querySelector('.aero-play');
-  var prevEl  = p.querySelector('[aria-label="Previous track"]');
-  var nextEl  = p.querySelector('[aria-label="Next track"]');
-  var fill    = p.querySelector('.aero-fill');
-  var bar     = p.querySelector('.aero-trackbar');
-  var cur     = p.querySelector('.aero-cur');
-  var dur     = p.querySelector('.aero-dur');
-  var titleEl = p.querySelector('.aero-title');
-  var subEl   = p.querySelector('.aero-sub');
-
-  var playlist = [
-    { src: '/assets/audio/winball-1.mp3', title: 'WinBall Theme I',   sub: 'WinBall OST' },
-    { src: '/assets/audio/winball-2.mp3', title: 'WinBall Theme II',  sub: 'WinBall OST' },
-    { src: '/assets/audio/winball-3.mp3', title: 'WinBall Theme III', sub: 'WinBall OST' }
-  ];
-  var idx = 0;
-
-  function fmt(t) {
-    if (!isFinite(t) || isNaN(t)) return '0:00';
-    var m = Math.floor(t / 60), s = Math.floor(t % 60);
-    return m + ':' + (s < 10 ? '0' : '') + s;
-  }
-  function load(i, autoplay) {
-    idx = (i % playlist.length + playlist.length) % playlist.length;
-    var t = playlist[idx];
-    audio.src = t.src;
-    titleEl.textContent = t.title;
-    subEl.textContent = t.sub;
-    fill.style.width = '0%'; cur.textContent = '0:00'; dur.textContent = '0:00';
-    if (autoplay) audio.play().catch(function () {});
-  }
-
-  load(0, false);
-
-  playBtn.addEventListener('click', function () {
-    if (audio.paused) { audio.play().catch(function () {}); } else { audio.pause(); }
-  });
-  prevEl.addEventListener('click', function () { var w = !audio.paused; load(idx - 1, w); });
-  nextEl.addEventListener('click', function () { var w = !audio.paused; load(idx + 1, w); });
-  audio.addEventListener('play',  function () { p.classList.add('playing'); });
-  audio.addEventListener('pause', function () { p.classList.remove('playing'); });
-  audio.addEventListener('ended', function () { load(idx + 1, true); });   // auto-advance
-  audio.addEventListener('loadedmetadata', function () { dur.textContent = fmt(audio.duration); });
-  audio.addEventListener('timeupdate', function () {
-    var pct = audio.duration ? (audio.currentTime / audio.duration * 100) : 0;
-    fill.style.width = pct + '%';
-    cur.textContent = fmt(audio.currentTime);
-  });
-  bar.addEventListener('click', function (e) {
-    if (!audio.duration) return;
-    var r = bar.getBoundingClientRect();
-    audio.currentTime = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * audio.duration;
-  });
-
-  // Minimize to a bubble / expand back.
-  var dock   = document.getElementById('aeroDock');
-  var minEl  = p.querySelector('.aero-min');
-  var bubble = dock ? dock.querySelector('.aero-bubble') : null;
-  if (minEl && dock)  minEl.addEventListener('click', function () { dock.classList.add('min'); });
-  if (bubble && dock) bubble.addEventListener('click', function () { dock.classList.remove('min'); });
-})();
-</script>
-
+<script src="/site.js" defer></script>
 </body>
 </html>
