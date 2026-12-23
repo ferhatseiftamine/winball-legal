@@ -36,7 +36,7 @@
 <section class="hero" id="games">
   <div class="say">
     <h1>Three new games are on the way.</h1>
-    <p>Scanlyne is a small independent studio. We make our own mobile games, start to finish. Pick one and try a piece of it right here. Our football game, <a href="#winball">WinBall</a>, is already out.</p>
+    <p>Scanlyne is a small independent studio. We make our own mobile games, start to finish. Pick one and try a piece of it right here. Our football game is already out, and <a href="#winball">WinBall 2.0</a> has just landed.</p>
   </div>
   <div class="cast">
     <a class="card zom" href="#zomplunk">
@@ -184,30 +184,59 @@
 </section>
 
 <section class="game w" id="winball">
-  <div class="in ballrow">
-    <img class="app" src="/assets/winball.png" alt="WinBall app icon" width="384" height="384" loading="lazy">
-    <div class="copy">
-      <h2>WinBall</h2>
-      <p class="big">Fast online football, out now on Android. Short matches, real ball physics, and plenty of last-second winners.</p>
+  <div class="scene" id="spot">
+    <div class="lead">
+      <h2 class="sr">WinBall</h2>
+      <p class="big">Version 2.0 is out, rebuilt from the ground up.</p>
       <a class="clay" href="https://play.google.com/store/apps/details?id=com.scanlyne.winball">Get it on Google Play</a>
+      <p class="note" id="spotsay" role="status">Tap the ball and keep it up.</p>
+    </div>
+    <div class="stand">
+      <img class="far" src="/assets/winball/stadium.webp" alt="" width="1920" height="1200" loading="lazy">
+      <img class="disc red" src="/assets/winball/red.webp" alt="" width="440" height="406" loading="lazy">
+      <img class="disc blue" src="/assets/winball/blue.webp" alt="" width="440" height="406" loading="lazy">
+      <img class="word" src="/assets/winball/word.webp" alt="" width="1200" height="252" loading="lazy">
+      <i class="shade"></i>
+      <button class="ball" type="button" aria-label="Kick the ball"><i></i></button>
     </div>
   </div>
-  <figure class="in pitch">
-    <img src="/assets/winball/match.webp" alt="A match in WinBall: an orange player breaks towards goal with the ball" width="1500" height="590" loading="lazy">
-    <figcaption>Curl it into the net</figcaption>
-  </figure>
-  <ul class="in shots trio" tabindex="0" aria-label="Pictures from WinBall">
-    <li><img src="/assets/winball/quick.webp" alt="The menu with Quick Play, Rooms and Training" width="960" height="480" loading="lazy"><span>Jump into a match</span></li>
-    <li><img src="/assets/winball/room.webp" alt="A private room with its code, spectators and the blue team" width="960" height="480" loading="lazy"><span>Bring your friends</span></li>
-    <li><img src="/assets/winball/pitches.webp" alt="Choosing a pitch for a new room" width="960" height="480" loading="lazy"><span>Pick your pitch</span></li>
-  </ul>
+  <div class="bento">
+    <figure class="film">
+      <video controls playsinline preload="none" poster="/assets/winball/film.webp" width="540" height="960" aria-label="WinBall 2.0 trailer">
+        <source src="/assets/winball/film.mp4" type="video/mp4">
+      </video>
+      <figcaption>The 2.0 trailer, filmed in the game. 22 seconds, with music.</figcaption>
+    </figure>
+    <ul class="shots wide" aria-label="Pictures from WinBall 2.0">
+      <li class="full"><img src="/assets/winball/goal.webp" alt="Leo scores for Team A and confetti falls over the pitch" width="1400" height="648" loading="lazy"><span>Score the winner</span></li>
+      <li><img src="/assets/winball/friends.webp" alt="A room with eight players in two teams, ready to start" width="960" height="444" loading="lazy"><span>Fill a room with friends</span></li>
+      <li><img src="/assets/winball/nations.webp" alt="Brazil against Japan, one goal each" width="960" height="444" loading="lazy"><span>Play as a country</span></li>
+      <li><img src="/assets/winball/rink.webp" alt="A pitch with rounded corners and light boards along the wall" width="960" height="444" loading="lazy"><span>Bank it off the walls</span></li>
+      <li><img src="/assets/winball/shootout.webp" alt="A penalty shootout at three all" width="960" height="444" loading="lazy"><span>Settle it on penalties</span></li>
+    </ul>
+  </div>
+  <div class="in kit">
+    <p class="big">Nine new balls. Which one you get changes from match to match.</p>
+    <ul class="balls" aria-hidden="true">
+    <li><img src="/assets/winball/ball-duo.webp" alt="" width="176" height="176" loading="lazy"></li>
+    <li><img src="/assets/winball/ball-final.webp" alt="" width="176" height="176" loading="lazy"></li>
+    <li><img src="/assets/winball/ball-night.webp" alt="" width="176" height="176" loading="lazy"></li>
+    <li><img src="/assets/winball/ball-blades.webp" alt="" width="176" height="176" loading="lazy"></li>
+    <li><img src="/assets/winball/ball-shards.webp" alt="" width="176" height="176" loading="lazy"></li>
+    <li><img src="/assets/winball/ball-leather.webp" alt="" width="176" height="176" loading="lazy"></li>
+    <li><img src="/assets/winball/ball-beach.webp" alt="" width="176" height="176" loading="lazy"></li>
+    <li><img src="/assets/winball/ball-zigzag.webp" alt="" width="176" height="176" loading="lazy"></li>
+    <li><img src="/assets/winball/ball-dots.webp" alt="" width="176" height="176" loading="lazy"></li>
+    </ul>
+  </div>
   <div class="in ballrow two">
     <div class="copy">
       <ul class="facts">
         <li>Quick Play finds you an online match, from 1v1 up to 4v4</li>
         <li>Private rooms with a code, or the same Wi-Fi with no internet at all</li>
-        <li>Twelve pitches, and futsal</li>
-        <li>Curl your shots, bank passes off the walls, then watch it back in replays</li>
+        <li>Twelve pitches, by day or under floodlights</li>
+        <li>Boards light up where the ball hits, and the crowd follows the match</li>
+        <li>Smarter bots, and smoother play on 120 Hz screens</li>
       </ul>
       <p class="when">Free on Google Play, with ads and optional purchases. No pay to win.</p>
     </div>

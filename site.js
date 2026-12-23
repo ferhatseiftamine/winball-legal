@@ -1,4 +1,4 @@
-// Three small toys, one per game, and the WinBall soundtrack. No libraries, no tracking.
+// Four small toys, one per game, and the WinBall soundtrack. No libraries, no tracking.
 {
 const $ = s => document.querySelector(s);
 const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -156,6 +156,41 @@ if (comb) {
     deal();
   }
   key.addEventListener('click', close); deal();
+}
+
+/* WinBall: keep the ball up. Lengths are in hundredths of the picture's width. */
+const spot = $('#spot');
+if (spot) {
+  const stand = spot.querySelector('.stand'), ball = spot.querySelector('.ball'), skin = ball.firstElementChild, shade = spot.querySelector('.shade'), say = $('#spotsay');
+  let x = 0, y = 0, vx = 0, vy = 0, turn = 0, n = 0, best = 0, raf = 0, last = 0, u = 1, wall = 40, roof = 40;
+  const size = () => { u = stand.clientWidth / 100; wall = Math.min(50, spot.clientWidth / u / 2) - 6; roof = spot.clientHeight / u - 16; };
+  const show = () => {
+    ball.style.transform = `translate(${x * u}px,${-y * u}px)`; shade.style.transform = `translateX(${x * u}px) scale(${1 - Math.min(.6, y / 60)})`; shade.style.opacity = 1 - Math.min(.8, y / 45);
+    const f = ((Math.floor(turn) % 12) + 12) % 12; skin.style.backgroundPosition = f % 4 * 100 / 3 + '% ' + Math.floor(f / 4) * 50 + '%';
+  };
+  const side = name => { const d = stand.querySelector(name); d.classList.add('hit'); setTimeout(() => d.classList.remove('hit'), 90); };
+  function loop(now) {
+    raf = 0; const t = Math.min(.034, (now - last) / 1000); last = now;
+    vy -= 125 * t; x += vx * t; y += vy * t; turn += vx * t * .5 + Math.sign(vx || 1) * Math.abs(vy) * t * .12;
+    if (Math.abs(x) > wall) { x = Math.sign(x) * wall; vx *= -.8; side(x < 0 ? '.red' : '.blue'); }
+    if (y > roof) { y = roof; vy = -Math.abs(vy) * .4; }
+    if (y <= 0) {
+      y = 0;
+      if (n) { say.textContent = n > 1 && n >= best ? `${n} touches. That is your best.` : `${n} ${n === 1 ? 'touch' : 'touches'}. Your best is ${best}.`; n = 0; }
+      if (vy < -14) { vy *= -.5; vx *= .7; } else { vy = 0; vx *= 1 - 2.4 * t; if (Math.abs(vx) < 1.2) { show(); ball.classList.add('rest'); return; } }
+    }
+    show(); raf = requestAnimationFrame(loop);
+  }
+  function kick(e) {
+    size(); const r = ball.getBoundingClientRect(), off = e.clientX ? (r.left + r.width / 2 - e.clientX) / r.width : Math.random() - .5;
+    vy = Math.min(78, Math.sqrt(250 * Math.max(6, Math.min(roof - 4, 31) - y * .55))); vx = vx * .35 + off * 46 + (Math.random() - .5) * 10; if (Math.abs(x) > wall * .7) vx -= Math.sign(x) * 14;
+    n++; best = Math.max(best, n); say.textContent = n === 1 ? 'Again, before it lands.' : n + ' touches';
+    ball.classList.remove('rest'); if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); }
+  }
+  ball.addEventListener('pointerdown', e => { if (e.button === 0) kick(e); });
+  ball.addEventListener('click', e => { if (e.detail === 0) kick(e); });
+  new ResizeObserver(() => { size(); x = Math.max(-wall, Math.min(wall, x)); show(); }).observe(spot);
+  ball.classList.add('rest');
 }
 
 /* The strip of seasons folds open under the pointer or finger */
