@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/assets/icon.png">
 <link rel="preload" href="/assets/fredoka.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/site.css?v=4">
 </head>
 <body>
 <a class="skip" href="#games">Skip to the games</a>
@@ -59,7 +59,8 @@
 
 <section class="game z" id="zomplunk">
   <div class="scene" id="pit">
-    <canvas aria-hidden="true"></canvas>
+    <canvas class="pile" aria-hidden="true"></canvas>
+    <canvas class="air" aria-hidden="true"></canvas>
     <div class="lead">
       <h2><img src="/assets/zomplunk/logo.webp" alt="Zomplunk" width="760" height="526"></h2>
       <p class="big">Pip is leaning on the last door in town. Behind it is a shaft full of zombies. Behind Pip, spikes.</p>
@@ -95,6 +96,8 @@
 
 <section class="game m" id="marblemau">
   <div class="scene" id="chain">
+    <i class="dawn"></i>
+    <canvas class="air" aria-hidden="true"></canvas>
     <div class="lead">
       <h2><img src="/assets/marblemau/logo.webp" alt="Marblemau" width="900" height="275" loading="lazy"></h2>
       <p class="big">Every night Apep, the marble serpent, comes to swallow the sun. Only Mau stands in his way.</p>
@@ -145,6 +148,8 @@
 
 <section class="game c" id="combobble">
   <div class="scene" id="comb">
+    <i class="lights"></i>
+    <canvas class="air" aria-hidden="true"></canvas>
     <img class="sky sun" src="/assets/combobble/sun.webp" alt="" width="260" height="294" loading="lazy">
     <img class="sky cl1" src="/assets/combobble/cloud.webp" alt="" width="273" height="158" loading="lazy">
     <img class="sky cl2" src="/assets/combobble/cloud2.webp" alt="" width="261" height="156" loading="lazy">
@@ -196,6 +201,7 @@
       <img class="disc red" src="/assets/winball/red.webp" alt="" width="440" height="406" loading="lazy">
       <img class="disc blue" src="/assets/winball/blue.webp" alt="" width="440" height="406" loading="lazy">
       <img class="word" src="/assets/winball/word.webp" alt="" width="1200" height="252" loading="lazy">
+      <canvas class="air" aria-hidden="true"></canvas>
       <i class="shade"></i>
       <button class="ball" type="button" aria-label="Kick the ball"><i></i></button>
     </div>
@@ -282,6 +288,11 @@
   </div>
 </footer>
 
-<script src="/site.js" defer></script>
+<button class="hear" id="hear" type="button" aria-pressed="false" hidden>
+  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/><path class="wave" d="M16 8.5q2.6 3.5 0 7M18.7 5.8q5 6.200 0 12.400" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="mute" d="M16.500 9.500l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+  <span>Sound is off</span>
+</button>
+
+<script src="/site.js?v=4" defer></script>
 </body>
 </html>

@@ -1,0 +1,17 @@
+Sounds on scanlyne.dev
+
+The effects and the game music in this folder are CC0 1.0 recordings
+(https://creativecommons.org/publicdomain/zero/1.0/), cut, layered and levelled
+for the Scanlyne games, then converted to mp3 for this site.
+
+rubberduck      100 CC0 SFX, 100 CC0 SFX #2, metal and wood, water, RPG, creature, loops, bang and firework packs   https://opengameart.org/users/rubberduck
+Kenney          50 RPG sound effects, 51 UI sound effects, 85 short music jingles   https://opengameart.org/content/50-rpg-sound-effects
+Versilian Studios and contributors   VCSL: marimba, xylophone, glockenspiel, bell tree   https://github.com/sgossner/VCSL
+artisticdude    Zombies Sound Pack        https://opengameart.org/content/zombies-sound-pack
+AntumDeluge     Balloon Sounds            https://opengameart.org/content/balloon-sounds
+Kerzoven        Cat Purr & Meow           https://opengameart.org/content/cat-purr-meow
+Tarush Singhal  Desert Theme              https://opengameart.org/content/desert-theme-0   (marblemau.mp3)
+RonyDkid        Intro Music               https://opengameart.org/content/intro-music-0    (zomplunk.mp3)
+
+combobble.mp3 is our own tune, played with recorded VCSL instruments.
+winball.mp3 is the WinBall soundtrack and is not CC0.
