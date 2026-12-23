@@ -200,6 +200,7 @@ if (list.length) {
   au.addEventListener('timeupdate', () => { if (!au.duration) return; if (!held) seek.value = au.currentTime / au.duration * 1000; list[now].lastElementChild.textContent = clock(au.currentTime) + ' / ' + clock(au.duration); });
   seek.addEventListener('input', () => { held = true; });
   seek.addEventListener('change', () => { held = false; if (au.duration) au.currentTime = seek.value / 1000 * au.duration; });
-  const film = $('.film video'); film.addEventListener('play', () => au.pause()); au.addEventListener('play', () => film.pause()); mark();
+  const films = [...document.querySelectorAll('.film video')], hush = but => films.forEach(f => { if (f !== but) f.pause(); });
+  films.forEach(f => f.addEventListener('play', () => { au.pause(); hush(f); })); au.addEventListener('play', () => hush()); mark();
 }
 }

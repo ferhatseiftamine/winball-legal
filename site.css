@@ -110,15 +110,22 @@ h1{font-size:clamp(2.9rem,7.6vw,7.2rem);line-height:.92;font-weight:700;font-str
 .shots img{width:100%;border-radius:26px;border:6px solid var(--ink)}
 .shots span{display:block;margin-top:10px;text-align:center;font-weight:600}
 .bento{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,2fr);gap:clamp(14px,1.6vw,24px);width:min(1240px,100% - 2*var(--gut));margin:clamp(14px,1.6vw,24px) auto 0;margin-top:clamp(40px,5vw,72px)}
-.film{grid-row:span 2;background:#23104a;color:#fff;border-radius:38px;padding:12px 12px 20px;display:grid;align-content:space-between;gap:14px}
+.film{grid-row:span 2;background:#23104a;color:#fff;border-radius:38px;padding:12px 12px 20px;display:grid;grid-template-rows:auto 1fr;gap:14px}
 .film video{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:28px}
-.film figcaption{padding:0 14px;font-weight:500}
+.film figcaption{padding:0 14px;font-weight:500;align-self:center}
 .tile{background:var(--tile);border-radius:38px;padding:clamp(24px,3vw,44px);display:grid;gap:24px;align-content:center}
 .bento .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:inherit;gap:clamp(14px,1.6vw,24px)}
-.bento .shots img{aspect-ratio:3/4.4;object-fit:cover;object-position:50% 0}
+.flip{grid-template-columns:minmax(0,2fr) minmax(0,1.12fr);--tile:#ffd577}
+.flip .film{background:#14254a;grid-column:2;grid-row:1/3}
+.flip .tile{padding-block:clamp(22px,2.4vw,34px)}
+.powers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,24px);align-content:space-between}
+.powers li{line-height:1.35}
+.powers img{width:100%;border-radius:26px;border:6px solid var(--ink);margin-bottom:10px}
+.powers b{font-weight:600}
+video::cue{font:500 1.05rem Fredoka,"Trebuchet MS",sans-serif;background:#14254ae6;color:#fff}
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(30px,5vw,80px);margin-top:clamp(56px,7vw,110px)}
 .fan{display:flex;justify-content:center;padding:20px 0 40px}
-.fan li{flex:0 0 40%;margin-inline:-4%;transform-origin:50% 120%;transition:scale .3s cubic-bezier(.2,1.6,.4,1)}
+.fan li{flex:0 0 35%;margin-inline:-2.5%;transform-origin:50% 120%;transition:scale .3s cubic-bezier(.2,1.6,.4,1)}
 .fan li:nth-child(1){transform:rotate(-9deg)}
 .fan li:nth-child(2){z-index:1;transform:translateY(-14px)}
 .fan li:nth-child(3){transform:rotate(9deg)}
@@ -127,7 +134,7 @@ h1{font-size:clamp(2.9rem,7.6vw,7.2rem);line-height:.92;font-weight:700;font-str
 .rows .copy{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px 5vw}
 .rows .when{margin-top:20px}
 .fold{display:flex;gap:12px;height:clamp(420px,46vw,620px)}
-.fold li{flex:1 1 0;transition:flex-grow .5s cubic-bezier(.3,1,.3,1)}
+.fold li{flex:1 1 0;min-height:0;transition:flex-grow .5s cubic-bezier(.3,1,.3,1)}
 .fold li.on{flex-grow:2.3}
 .fold button{position:relative;display:block;width:100%;height:100%;border-radius:38px;overflow:hidden;background:var(--ink)}
 .fold img{width:100%;height:100%;object-fit:cover;object-position:50% 42%}
@@ -217,6 +224,8 @@ a.clay{display:inline-grid;place-items:center;justify-self:start;text-decoration
   .bento{grid-template-columns:minmax(0,1fr);width:100%}
   .film,.tile{margin-inline:var(--gut)}
   .film{order:1;grid-row:auto;justify-self:center;max-width:400px}
+  .flip .film{grid-area:auto;order:3}
+  .powers{order:1;padding-inline:var(--gut)}
   .bento .shots{order:2;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--gut) 14px;scroll-padding:var(--gut)}
   .bento .shots li{flex:0 0 min(62vw,270px);scroll-snap-align:start}
   .fan{max-width:560px;width:100%;margin-inline:auto}
@@ -241,8 +250,8 @@ a.clay{display:inline-grid;place-items:center;justify-self:start;text-decoration
   .toy{padding-bottom:0}
   .fan li{flex-basis:37%}
   .fan span{font-size:.95rem;line-height:1.25}
-  .mim{max-width:190px;margin-top:-26px}
-  .fold{flex-direction:column;height:760px}
+  .mim{max-width:190px;margin-top:4px}
+  .fold{flex-direction:column;height:860px}
   .fold img{object-position:50% 40%}
   .foot>div{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .foot>div>:first-child{grid-column:1/-1}
