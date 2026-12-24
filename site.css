@@ -62,6 +62,7 @@ h1{font-size:clamp(2.9rem,7.6vw,7.2rem);line-height:.92;font-weight:700;font-str
 .facts li{position:relative;padding-left:34px}
 .facts li::before{content:"";position:absolute;left:0;top:.42em;width:20px;height:14px;background:repeating-linear-gradient(var(--ink) 0 3px,#0000 3px 5.5px);transform:skewX(-14deg)}
 .when{font-weight:600}
+.when a{display:block;width:fit-content;padding:12px 0;text-decoration-thickness:2px;text-underline-offset:5px}
 .note{font-weight:600;font-size:1.1rem}
 .copy{display:grid;gap:26px;align-content:center}
 

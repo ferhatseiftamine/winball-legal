@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marblemau: a marble shooter with a cat in ancient Egypt</title>
+<meta name="description" content="Marblemau is a marble shooter for Android, set in ancient Egypt. Help Mau the temple cat match three and stop the marble snake. It plays offline.">
+<meta name="theme-color" content="#2a0a63">
+<link rel="canonical" href="https://scanlyne.dev/marblemau/">
+<meta property="og:site_name" content="Scanlyne">
+<meta property="og:title" content="Marblemau: a marble shooter with a cat in ancient Egypt">
+<meta property="og:description" content="Marblemau is a marble shooter for Android, set in ancient Egypt. Help Mau the temple cat match three and stop the marble snake. It plays offline.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://scanlyne.dev/marblemau/">
+<meta property="og:image" content="https://scanlyne.dev/assets/marblemau/share.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/icon.png">
+<link rel="preload" href="/assets/fredoka.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/site.css?v=5">
+<link rel="stylesheet" href="/game.css?v=1">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://scanlyne.dev/#studio",
+   "name": "Scanlyne",
+   "url": "https://scanlyne.dev/",
+   "logo": "https://scanlyne.dev/assets/icon.png"
+  },
+  {
+   "@type": [
+    "VideoGame",
+    "MobileApplication"
+   ],
+   "@id": "https://scanlyne.dev/marblemau/#game",
+   "name": "Marblemau",
+   "url": "https://scanlyne.dev/marblemau/",
+   "description": "Marblemau is a marble shooter for Android, set in ancient Egypt. Help Mau the temple cat match three and stop the marble snake. It plays offline.",
+   "image": "https://scanlyne.dev/assets/marblemau/share.jpg",
+   "genre": [
+    "Puzzle",
+    "Marble shooter"
+   ],
+   "applicationCategory": "GameApplication",
+   "operatingSystem": "Android",
+   "gamePlatform": "Android",
+   "inLanguage": "en",
+   "playMode": "SinglePlayer",
+   "author": {
+    "@id": "https://scanlyne.dev/#studio"
+   },
+   "publisher": {
+    "@id": "https://scanlyne.dev/#studio"
+   },
+   "screenshot": [
+    "https://scanlyne.dev/assets/marblemau/kittens.webp",
+    "https://scanlyne.dev/assets/marblemau/combo.webp",
+    "https://scanlyne.dev/assets/marblemau/asleep.webp"
+   ]
+  },
+  {
+   "@type": "VideoObject",
+   "name": "Opening film of Marblemau",
+   "description": "How the kittens got caught. 31 seconds, with sound.",
+   "thumbnailUrl": "https://scanlyne.dev/assets/marblemau/film.webp",
+   "contentUrl": "https://scanlyne.dev/assets/marblemau/film.mp4",
+   "uploadDate": "2026-12-23T12:00:00+00:00",
+   "duration": "PT31S"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Scanlyne",
+     "item": "https://scanlyne.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Marblemau"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#play">Skip to the game</a>
+
+<header class="top">
+  <a class="logo" href="/" aria-label="Scanlyne home"><img src="/assets/scanlyne-logo.png" alt="Scanlyne" width="984" height="190"></a>
+  <nav aria-label="Games">
+    <a href="/zomplunk/" style="--on:var(--lime)"><img src="/assets/zomplunk/icon.webp" alt="" width="112" height="112"><span>Zomplunk</span></a>
+    <a href="/marblemau/" style="--on:var(--gold)" aria-current="page"><img src="/assets/marblemau/icon.webp" alt="" width="112" height="112"><span>Marblemau</span></a>
+    <a href="/combobble/" style="--on:var(--sky)"><img src="/assets/combobble/icon.webp" alt="" width="112" height="112"><span>Combobble</span></a>
+    <a href="/winball/" style="--on:#fff"><img src="/assets/winball-small.webp" alt="" width="112" height="112"><span>WinBall</span></a>
+  </nav>
+</header>
+
+<main class="game solo m" id="play">
+  <div class="in open">
+    <div class="copy">
+      <p class="kind"><img src="/assets/marblemau/icon.webp" alt="" width="112" height="112">Marblemau</p>
+      <h1>A marble shooter with a cat on guard.</h1>
+      <p class="big">The kittens’ marbles woke Apep, a very old snake. He made himself a body out of them and took the kittens too. Aim with Mau, the temple cat, match three, and take him apart before he reaches the sun gate.</p>
+      <p class="when">Coming to Google Play for Android. Plays offline.</p>
+    </div>
+    <div class="hero-pic"><img src="/assets/marblemau/mau.webp" alt="Mau, a black cat with a golden headdress" width="900" height="831" fetchpriority="high"></div>
+  </div>
+  <ul class="in shots strip" tabindex="0" aria-label="Pictures from Marblemau">
+      <li><img src="/assets/marblemau/kittens.webp" alt="Kittens caught between marbles" width="540" height="960" loading="lazy"><span>Free the kittens</span></li>
+      <li><img src="/assets/marblemau/combo.webp" alt="A double match on the first level" width="540" height="960" loading="lazy"><span>One shot, two matches</span></li>
+      <li><img src="/assets/marblemau/asleep.webp" alt="Apep sleeps on a spiral track" width="540" height="960" loading="lazy"><span>Let him sleep</span></li>
+  </ul>
+  <section class="in how">
+    <div class="copy">
+      <h2>Pick the right gap and one shot clears twice</h2>
+      <ul class="facts">
+        <li>Match three of the same symbol. If the ends match too, they snap together</li>
+        <li>Five powers, each for one shot: phoenix, flood, sandstorm, falling star and sun</li>
+        <li>20 hand-built levels from Temple Grove to Ember Peak, then Sun Trails keeps laying new tracks</li>
+        <li>A daily puzzle with one shot and two matches to find</li>
+        <li>Symbols tell the marbles apart, not color alone</li>
+      </ul>
+    </div>
+    <figure class="film">
+      <video controls playsinline preload="none" poster="/assets/marblemau/film.webp" width="540" height="960" aria-label="Opening film of Marblemau">
+        <source src="/assets/marblemau/film.mp4" type="video/mp4">
+        <track kind="captions" src="/assets/marblemau/film.vtt" srclang="en" label="English" default>
+      </video>
+      <figcaption>How the kittens got caught. 31 seconds, with sound.</figcaption>
+    </figure>
+  </section>
+  <section class="in asks">
+    <h2>Good to know</h2>
+    <div><h3>Can I play Marblemau offline?</h3><p>Yes. It needs no connection and no account.</p></div>
+    <div><h3>What kind of game is it?</h3><p>A marble shooter. A chain of marbles rolls along a track, and you shoot marbles into it to match three. If you know bubble shooters, you already know how to aim.</p></div>
+    <div><h3>Is it too fast for me?</h3><p>“Relaxed pace” slows the snake down at any time, and the daily puzzle has no clock.</p></div>
+    <div><h3>When can I play it?</h3><p>Marblemau is finished and on its way to Google Play for Android. The link will appear on this page.</p></div>
+  </section>
+</main>
+
+<section class="next">
+  <h2>More games by Scanlyne</h2>
+  <ul>
+    <li><a href="/zomplunk/" style="--on:var(--lime)"><img src="/assets/zomplunk/icon.webp" alt="" width="112" height="112" loading="lazy"><span>Zomplunk<small>Zombie match 3</small></span></a></li>
+    <li><a href="/combobble/" style="--on:var(--sky)"><img src="/assets/combobble/icon.webp" alt="" width="112" height="112" loading="lazy"><span>Combobble<small>Hexa block puzzle</small></span></a></li>
+    <li><a href="/winball/" style="--on:#fff"><img src="/assets/winball-small.webp" alt="" width="112" height="112" loading="lazy"><span>WinBall<small>Online football</small></span></a></li>
+  </ul>
+</section>
+
+<footer class="foot">
+  <div>
+    <div>
+      <img src="/assets/scanlyne-logo.png" alt="Scanlyne" width="984" height="190" loading="lazy">
+      <p>Independent mobile games.<br>Scanlyne is the developer name of Kokoro Studio LLC.<br>© 2026 Kokoro Studio LLC. All rights reserved.</p>
+    </div>
+    <div>
+      <b>Marblemau</b>
+      <a href="/marblemau/privacy/">Marblemau privacy</a>
+    </div>
+    <div>
+      <b>Questions</b>
+      <a href="mailto:support@scanlyne.dev">support@scanlyne.dev</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

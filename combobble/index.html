@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combobble: a hexa block puzzle with bees</title>
+<meta name="description" content="Combobble is a hexa block puzzle for Android, played on a honeycomb. Close six hexagons around one, wake the bees and trap the hornets. No timer, plays offline.">
+<meta name="theme-color" content="#2a0a63">
+<link rel="canonical" href="https://scanlyne.dev/combobble/">
+<meta property="og:site_name" content="Scanlyne">
+<meta property="og:title" content="Combobble: a hexa block puzzle with bees">
+<meta property="og:description" content="Combobble is a hexa block puzzle for Android, played on a honeycomb. Close six hexagons around one, wake the bees and trap the hornets. No timer, plays offline.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://scanlyne.dev/combobble/">
+<meta property="og:image" content="https://scanlyne.dev/assets/combobble/share.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="/assets/icon.png">
+<link rel="preload" href="/assets/fredoka.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/site.css?v=5">
+<link rel="stylesheet" href="/game.css?v=1">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://scanlyne.dev/#studio",
+   "name": "Scanlyne",
+   "url": "https://scanlyne.dev/",
+   "logo": "https://scanlyne.dev/assets/icon.png"
+  },
+  {
+   "@type": [
+    "VideoGame",
+    "MobileApplication"
+   ],
+   "@id": "https://scanlyne.dev/combobble/#game",
+   "name": "Combobble",
+   "url": "https://scanlyne.dev/combobble/",
+   "description": "Combobble is a hexa block puzzle for Android, played on a honeycomb. Close six hexagons around one, wake the bees and trap the hornets. No timer, plays offline.",
+   "image": "https://scanlyne.dev/assets/combobble/share.jpg",
+   "genre": [
+    "Puzzle",
+    "Block puzzle"
+   ],
+   "applicationCategory": "GameApplication",
+   "operatingSystem": "Android",
+   "gamePlatform": "Android",
+   "inLanguage": "en",
+   "playMode": "SinglePlayer",
+   "author": {
+    "@id": "https://scanlyne.dev/#studio"
+   },
+   "publisher": {
+    "@id": "https://scanlyne.dev/#studio"
+   },
+   "screenshot": [
+    "https://scanlyne.dev/assets/combobble/ring.webp",
+    "https://scanlyne.dev/assets/combobble/autumn.webp",
+    "https://scanlyne.dev/assets/combobble/aurora.webp"
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Scanlyne",
+     "item": "https://scanlyne.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Combobble"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#play">Skip to the game</a>
+
+<header class="top">
+  <a class="logo" href="/" aria-label="Scanlyne home"><img src="/assets/scanlyne-logo.png" alt="Scanlyne" width="984" height="190"></a>
+  <nav aria-label="Games">
+    <a href="/zomplunk/" style="--on:var(--lime)"><img src="/assets/zomplunk/icon.webp" alt="" width="112" height="112"><span>Zomplunk</span></a>
+    <a href="/marblemau/" style="--on:var(--gold)"><img src="/assets/marblemau/icon.webp" alt="" width="112" height="112"><span>Marblemau</span></a>
+    <a href="/combobble/" style="--on:var(--sky)" aria-current="page"><img src="/assets/combobble/icon.webp" alt="" width="112" height="112"><span>Combobble</span></a>
+    <a href="/winball/" style="--on:#fff"><img src="/assets/winball-small.webp" alt="" width="112" height="112"><span>WinBall</span></a>
+  </nav>
+</header>
+
+<main class="game solo c" id="play">
+  <div class="in open">
+    <div class="copy">
+      <p class="kind"><img src="/assets/combobble/icon.webp" alt="" width="112" height="112">Combobble</p>
+      <h1>The hexa block puzzle where six surround one.</h1>
+      <p class="big">The old queen moved out and left a crown, an empty comb and Mim, a bee who is one week old. Drag hexagon pieces of wax into the honeycomb. When six cells stand around one, the ring closes and all six go.</p>
+      <p class="when">Coming to Google Play for Android. Plays offline.</p>
+    </div>
+    <div class="hero-pic"><img src="/assets/combobble/mim.webp" alt="Mim, a small bee queen with a honey dipper" width="703" height="900" fetchpriority="high"></div>
+  </div>
+  <ul class="in shots strip" tabindex="0" aria-label="Pictures from Combobble">
+      <li><img src="/assets/combobble/ring.webp" alt="A ring closes around a bee" width="540" height="960" loading="lazy"><span>Six around one</span></li>
+      <li><img src="/assets/combobble/autumn.webp" alt="An autumn comb with a hornet" width="540" height="960" loading="lazy"><span>Catch the hornet</span></li>
+      <li><img src="/assets/combobble/aurora.webp" alt="A frozen comb at night" width="540" height="960" loading="lazy"><span>Melt the frost</span></li>
+  </ul>
+  <section class="in how alone">
+    <div class="copy">
+      <h2>The middle decides what happens</h2>
+      <ul class="facts">
+        <li>Leave the middle empty and you make honey. Close a ring around a bee and it wakes up</li>
+        <li>Block every way out, and a hornet goes home dizzy</li>
+        <li>Tap a piece to turn it. Your three pieces always fit in some order</li>
+        <li>280 levels through four seasons, more after that, and an Endless mode</li>
+        <li>Each wax color has its own number of petals, so you never depend on color alone</li>
+      </ul>
+    </div>
+  </section>
+  <section class="in asks">
+    <h2>Good to know</h2>
+    <div><h3>Can I play Combobble offline?</h3><p>Yes. It needs no connection and no account.</p></div>
+    <div><h3>Is there a timer?</h3><p>No. Take all the time you need, and undo until the turn ends.</p></div>
+    <div><h3>How is it different from other block puzzles?</h3><p>You fill no lines and match no colors. You surround one cell with six, and what sits in the middle decides what happens next.</p></div>
+    <div><h3>When can I play it?</h3><p>Combobble is finished and on its way to Google Play for Android. The link will appear on this page.</p></div>
+  </section>
+</main>
+
+<section class="next">
+  <h2>More games by Scanlyne</h2>
+  <ul>
+    <li><a href="/zomplunk/" style="--on:var(--lime)"><img src="/assets/zomplunk/icon.webp" alt="" width="112" height="112" loading="lazy"><span>Zomplunk<small>Zombie match 3</small></span></a></li>
+    <li><a href="/marblemau/" style="--on:var(--gold)"><img src="/assets/marblemau/icon.webp" alt="" width="112" height="112" loading="lazy"><span>Marblemau<small>Marble shooter</small></span></a></li>
+    <li><a href="/winball/" style="--on:#fff"><img src="/assets/winball-small.webp" alt="" width="112" height="112" loading="lazy"><span>WinBall<small>Online football</small></span></a></li>
+  </ul>
+</section>
+
+<footer class="foot">
+  <div>
+    <div>
+      <img src="/assets/scanlyne-logo.png" alt="Scanlyne" width="984" height="190" loading="lazy">
+      <p>Independent mobile games.<br>Scanlyne is the developer name of Kokoro Studio LLC.<br>© 2026 Kokoro Studio LLC. All rights reserved.</p>
+    </div>
+    <div>
+      <b>Combobble</b>
+      <a href="/combobble/privacy/">Combobble privacy</a>
+    </div>
+    <div>
+      <b>Questions</b>
+      <a href="mailto:support@scanlyne.dev">support@scanlyne.dev</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
