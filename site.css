@@ -1,6 +1,6 @@
 /* Scanlyne. Colours come from the logo (violet, orange, yellow) and from the three games. */
 @font-face{font-family:Fredoka;src:url(/assets/fredoka.woff) format("woff");font-weight:300 700;font-stretch:75% 125%;font-display:swap}
-:root{color-scheme:light;--violet:#2a0a63;--deep:#1c0645;--orange:#ff7a14;--yellow:#ffc21a;--lime:#a5dc3c;--gold:#ffb92e;--sky:#7cd9ea;--navy:#12315f;--gut:max(5vw,18px)}
+:root{color-scheme:light;--violet:#2a0a63;--deep:#1c0645;--orange:#ff7a14;--yellow:#ffc21a;--lime:#a5dc3c;--gold:#ffb92e;--sky:#7cd9ea;--coral:#ff8361;--navy:#12315f;--gut:max(5vw,18px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:0;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--violet);color:#fff;font:400 1.09rem/1.55 Fredoka,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip}
@@ -23,27 +23,27 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .top nav a:hover{background:#ffffff24}
 .top nav a[aria-current]{background:var(--on);color:var(--deep)}
 
-/* Opening: three slanted panels, cut at the angle of the logo */
+/* Opening: four slanted panels, cut at the angle of the logo */
 .hero{overflow:clip;margin-top:-20px;padding-top:20px}
 .say{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,21em);gap:12px 4vw;align-items:end;padding:clamp(22px,4vh,46px) var(--gut) 0}
 h1{font-size:clamp(2.9rem,7.6vw,7.2rem);line-height:.92;font-weight:700;font-stretch:84%;letter-spacing:-.02em;text-wrap:balance}
 .say p{padding-bottom:.5em}
-.cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:clamp(330px,min(58svh,45vw),700px);margin:clamp(24px,6vh,64px) -5vw 0}
+.cast{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:clamp(330px,min(58svh,45vw),700px);margin:clamp(24px,6vh,64px) -5vw 0}
 .card{position:relative;display:block;margin-inline:-3.1vw;text-decoration:none}
 .ground{position:absolute;inset:12% 0 0;clip-path:polygon(17% 0,100% 0,83% 100%,0 100%);background-color:var(--c)}
 .ground::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(#fff0 0 7px,#ffffff2e 7px 10px)}
-.zom{--c:var(--lime)}.mau{--c:var(--gold)}.com{--c:var(--sky)}
+.zom{--c:var(--lime)}.mau{--c:var(--gold)}.com{--c:var(--sky)}.cur{--c:var(--coral)}
 .lean{translate:var(--mx,0px) var(--my,0px);rotate:var(--mr,0deg)}
 .who{position:absolute;left:50%;bottom:-4%;height:97%;width:auto;max-width:none;margin:0;transform-origin:50% 100%;translate:calc(-50% + var(--mx,0px)) var(--my,0px);rotate:var(--mr,0deg)}
-.mau .who{height:80%;bottom:5%}.zom .who{left:55%}.com .who{left:45%}
+.mau .who{height:80%;bottom:5%}.zom .who{left:55%}.com .who{left:48%}.cur .who{left:45%}
 .name{position:absolute;left:46%;bottom:5%;width:min(58%,300px);translate:-50% 0;transition:scale .3s cubic-bezier(.2,1.8,.4,1)}
-.mau .name{width:min(62%,330px);bottom:2%}.zom .name{left:52%}.com .name{left:42%}
+.mau .name{width:min(62%,330px);bottom:2%}.zom .name{left:52%}.com .name{left:45%}.cur .name{left:42%;width:min(64%,330px)}
 .card:hover .name,.card:focus-visible .name{scale:1.07}
 @media(prefers-reduced-motion:no-preference){
   .card .ground{animation:draw .7s both cubic-bezier(.3,.8,.3,1)}
   .card .who{animation:rise .7s .15s both cubic-bezier(.2,1.3,.4,1)}
-  .mau .ground{animation-delay:.1s}.com .ground{animation-delay:.2s}
-  .mau .who{animation-delay:.25s}.com .who{animation-delay:.35s}
+  .mau .ground{animation-delay:.1s}.com .ground{animation-delay:.2s}.cur .ground{animation-delay:.3s}
+  .mau .who{animation-delay:.25s}.com .who{animation-delay:.35s}.cur .who{animation-delay:.45s}
 }
 @keyframes draw{from{clip-path:polygon(17% 0,17% 0,0 100%,0 100%)}}
 @keyframes rise{from{transform:translateY(24%)}}
@@ -54,7 +54,8 @@ h1{font-size:clamp(2.9rem,7.6vw,7.2rem);line-height:.92;font-weight:700;font-str
 .z{--bg:var(--lime);--up:var(--violet);--ink:#23104a;--tile:#c3ee6b}
 .m{--bg:var(--gold);--up:var(--lime);--ink:#14254a}
 .c{--bg:var(--sky);--up:var(--gold);--ink:#3f1a2c}
-.w{--bg:var(--navy);--up:var(--sky);--ink:#fff}
+.k{--bg:var(--coral);--up:var(--sky);--ink:#2b1140}
+.w{--bg:var(--navy);--up:var(--coral);--ink:#fff}
 .s{--bg:var(--orange);--up:var(--navy);--ink:#23104a}
 .in{width:min(1240px,100% - 2*var(--gut));margin-inline:auto}
 .big{font-size:clamp(1.35rem,2.5vw,2.15rem);line-height:1.22;font-weight:500;text-wrap:pretty}
@@ -106,6 +107,27 @@ h1{font-size:clamp(2.9rem,7.6vw,7.2rem);line-height:.92;font-weight:700;font-str
 .sun{width:clamp(80px,11vw,170px);right:3%;top:4%}
 .cl1{width:clamp(90px,14vw,220px);left:38%;top:7%}
 .cl2{width:clamp(80px,11vw,170px);right:34%;top:38%}
+
+/* Curlabolt: a free kick. The camera of the pictures stands still, site.js draws ball and players through the same one. */
+#bend{background:#4a2f74;color:#fff;height:clamp(700px,94svh,900px);padding:clamp(20px,3.4vh,40px) 16px 0}
+#bend .worlds,#bend .worlds img,#bend .play{position:absolute;inset:0;width:100%;height:100%}
+#bend .worlds img{object-fit:cover;object-position:50% 100%;opacity:0;transition:opacity .9s,filter 1.6s}
+#bend .worlds img.on{opacity:1}
+#bend .worlds img.asleep{filter:saturate(.25) brightness(.5)}
+#bend .play{pointer-events:none}
+#bend .lead{gap:clamp(6px,1.2vh,12px);z-index:1}
+#bend .lead h2 img{width:clamp(190px,min(27vw,34svh),380px)}
+#bend .lead .big{max-width:none;text-wrap:balance;padding:.35em .8em;border-radius:20px;background:#2b1650;font-size:clamp(1.15rem,2vw,1.7rem)}
+#bend .lead .note{padding:.3em .9em;border-radius:14px;background:#fff3dc;color:#2b1140;font-size:1.02rem}
+.swipe{position:absolute;left:50%;bottom:0;width:min(86%,460px);height:44%;translate:-50% 0;touch-action:none;border-radius:40px;cursor:grab}
+.swipe i{position:absolute;left:50%;bottom:23.5%;width:62px;height:62px;margin:0 0 -31px -31px;border-radius:50%;border:4px solid #fff;opacity:0}
+.swipe.rest i{opacity:.9}
+@media(prefers-reduced-motion:no-preference){.swipe.rest i{animation:ping 1.7s infinite ease-out}}
+@keyframes ping{from{scale:.55;opacity:1}to{scale:1.5;opacity:0}}
+.shout{position:absolute;left:50%;top:47%;translate:-50% -50%;font-size:clamp(3.4rem,9vw,7rem);line-height:1;font-weight:700;font-stretch:84%;color:#fff;-webkit-text-stroke:16px #2b1140;paint-order:stroke fill;pointer-events:none;white-space:nowrap}
+.shout.win{color:var(--yellow)}
+.cine{grid-row:auto;width:min(1240px,100% - 2*var(--gut));margin:clamp(40px,5vw,72px) auto 0;background:#2b1140}
+.game .cine video{width:100%;max-width:none;height:auto;aspect-ratio:16/9;object-fit:contain;background:#000}
 
 /* Pictures: a wall of tiles, a fan and a folding strip */
 .shots img{width:100%;border-radius:26px;border:6px solid var(--ink)}
@@ -270,9 +292,10 @@ a.clay{display:inline-grid;place-items:center;justify-self:center;text-decoratio
   .ground{inset:0;clip-path:polygon(0 9%,100% 0,100% 91%,0 100%)}
   .card:last-child .ground{clip-path:polygon(0 9%,100% 0,100% 100%,0 100%)}
   .who,.zom .who,.com .who{height:112%;bottom:-8%;left:26%}
+  .cur .who{height:108%;bottom:-6%;left:73%}
   .mau .who{height:98%;bottom:-2%;left:73%}
   .name,.zom .name,.com .name{left:71%;top:50%;bottom:auto;width:46%;translate:-50% -50%}
-  .mau .name{left:29%;top:50%;bottom:auto;width:50%;translate:-50% -50%}
+  .mau .name,.cur .name{left:29%;top:50%;bottom:auto;width:50%;translate:-50% -50%}
   .card{overflow:clip;overflow-clip-margin:0}
   .cast .card{overflow-x:clip;overflow-y:visible;clip-path:inset(-40px 0 0)}
   .game{--scan:60px}
@@ -294,7 +317,7 @@ a.clay{display:inline-grid;place-items:center;justify-self:center;text-decoratio
 @property --high{syntax:"<color>";inherits:true;initial-value:#5fc6e4}
 @property --low{syntax:"<color>";inherits:true;initial-value:#c9f3f3}
 .air{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#chain>.air,#comb>.air{z-index:0}
+#chain>.air,#comb>.air,#bend>.air{z-index:0}
 #chain>*:not(.air,.dawn),#comb>.ledge{position:relative}
 #chain>.lead,#chain>.rail,#chain>.apep,#chain>.crown{z-index:1}
 #chain>.fly{position:absolute;z-index:2}
@@ -328,10 +351,11 @@ a.clay{display:inline-grid;place-items:center;justify-self:center;text-decoratio
 
 @media(min-width:821px){.com .name{bottom:15%}}
 
-/* The three panels make room for the one you point at */
+/* The panels make room for the one you point at */
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
   .cast{transition:grid-template-columns .5s cubic-bezier(.3,1,.3,1)}
-  .cast:has(.zom:hover){grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr) minmax(0,.9fr)}
-  .cast:has(.mau:hover){grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) minmax(0,.9fr)}
-  .cast:has(.com:hover){grid-template-columns:minmax(0,.9fr) minmax(0,.9fr) minmax(0,1.3fr)}
+  .cast:has(.zom:hover){grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,.9fr))}
+  .cast:has(.mau:hover){grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) repeat(2,minmax(0,.9fr))}
+  .cast:has(.com:hover){grid-template-columns:repeat(2,minmax(0,.9fr)) minmax(0,1.3fr) minmax(0,.9fr)}
+  .cast:has(.cur:hover){grid-template-columns:repeat(3,minmax(0,.9fr)) minmax(0,1.3fr)}
 }

@@ -26,7 +26,7 @@
 .asks h3{margin:0 0 6px;font-size:1.35rem;line-height:1.25;font-weight:600}
 .next{background:var(--deep);padding:clamp(48px,6vw,84px) var(--gut)}
 .next h2{margin:0 auto 26px;width:min(1240px,100%);font-size:clamp(1.7rem,3vw,2.5rem);line-height:1.1;font-weight:700;font-stretch:84%}
-.next ul{width:min(1240px,100%);margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.next ul{width:min(1240px,100%);margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
 .next a{display:flex;align-items:center;gap:16px;padding:16px;border-radius:26px;background:var(--on);color:var(--deep);text-decoration:none;font-weight:600;line-height:1.25;transition:scale .2s}
 .next a:hover{scale:1.03}
 .next img{width:72px;border-radius:20px}

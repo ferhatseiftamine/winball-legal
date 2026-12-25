@@ -14,4 +14,8 @@ Tarush Singhal  Desert Theme              https://opengameart.org/content/desert
 RonyDkid        Intro Music               https://opengameart.org/content/intro-music-0    (zomplunk.mp3)
 
 combobble.mp3 is our own tune, played with recorded VCSL instruments.
+curlabolt.mp3 (Lantern Road) and k-night.mp3 (Lantern Road, ambient) are our own tunes, played with recorded
+VCSL and VSCO 2 Community Edition instruments, CC0, by Versilian Studios.
+The k- effects are the ones of the game Curlabolt, all cut from CC0 1.0 recordings.
+The music of the Curlabolt trailer is "Rulers of Our Lands" by Rafael Krux, CC0 1.0.
 winball.mp3 is the WinBall soundtrack and is not CC0.

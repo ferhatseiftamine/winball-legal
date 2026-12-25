@@ -1,4 +1,4 @@
-// Four small toys, one per game, and the WinBall soundtrack. No libraries, no tracking.
+// Five small toys, one per game, and the WinBall soundtrack. No libraries, no tracking.
 {
 const $ = s => document.querySelector(s);
 const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -8,9 +8,9 @@ const put = (src, box) => { const i = new Image(); i.src = src; i.alt = ''; box.
 
 /* Sound: recordings from the games. Nothing is fetched or played until the button is pressed. */
 const sound = (() => {
-  const key = $('#hear'), kept = {}, beds = {}, LOUD = {zomplunk: .34, crowd: .3, marblemau: .4, combobble: .34, winball: .3};
-  const OWN = {zomplunk: ['zomplunk', 'crowd'], marblemau: ['marblemau'], combobble: ['combobble'], winball: ['winball']};
-  const FIRST = {zomplunk: 'z-hatch z-fall z-win z-groan0 z-groan1 z-groan2', marblemau: 'm-hit m-burst m-cascade m-sun m-meow m-hiss', combobble: 'c-lift c-put c-bee c-wings c-season c-gust c-note0 c-note1 c-note2 c-note3 c-note4 c-note5', winball: 'w-touch w-wall w-land'};
+  const key = $('#hear'), kept = {}, beds = {}, LOUD = {zomplunk: .34, crowd: .3, marblemau: .4, combobble: .34, curlabolt: .36, 'k-crowd': .2, 'k-night': .4, winball: .3};
+  const OWN = {zomplunk: ['zomplunk', 'crowd'], marblemau: ['marblemau'], combobble: ['combobble'], curlabolt: ['curlabolt', 'k-crowd'], winball: ['winball']};
+  const FIRST = {zomplunk: 'z-hatch z-fall z-win z-groan0 z-groan1 z-groan2', marblemau: 'm-hit m-burst m-cascade m-sun m-meow m-hiss', combobble: 'c-lift c-put c-bee c-wings c-season c-gust c-note0 c-note1 c-note2 c-note3 c-note4 c-note5', curlabolt: 'k-kick k-air k-net k-cheer k-ooh k-block k-save k-post k-chime1', winball: 'w-touch w-wall w-land'};
   let ctx, out, on = false, here = '', quiet = false;
   const get = n => kept[n] ||= fetch('/assets/sound/' + n + '.mp3').then(r => { if (!r.ok) throw r.status; return r.arrayBuffer(); }).then(b => ctx.decodeAudioData(b)).catch(() => { delete kept[n]; return null; });
   function play(n, loud = .6, rate = 1, late = 0) {
@@ -35,7 +35,7 @@ const sound = (() => {
     mix();
   }
   if (key && (window.AudioContext || window.webkitAudioContext)) { key.hidden = false; key.addEventListener('click', flip); document.addEventListener('visibilitychange', () => { if (ctx) document.hidden ? ctx.suspend() : on && ctx.resume(); }); }
-  return {play, world: n => { if (n !== here) { here = n; mix(); } }, hush: q => { quiet = q; mix(); }};
+  return {play, world: n => { if (n !== here) { here = n; mix(); } }, hush: q => { quiet = q; mix(); }, tune: list => { OWN.curlabolt = list; mix(); }};
 })();
 
 /* What floats in the air of a world. Few soft shapes, only while the scene is on screen. */
@@ -244,6 +244,111 @@ if (comb) {
   key.addEventListener('click', close); deal();
 }
 
+/* Curlabolt: a free kick. Everything is in metres and seen by the camera that took the pictures (tests/web_capture.gd of the game). */
+const bend = $('#bend');
+if (bend) {
+  const dir = '/assets/curlabolt/', cv = bend.querySelector('.play'), g = cv.getContext('2d'), key = $('#swipe'), say = $('#bendsay'), box = bend.querySelector('.worlds'), sky = air(bend, 'spring');
+  const NAME = ['Golden Valley', 'The Islands', 'The Desert', 'The Highlands', 'The Celestial Stadium'], AIR = ['spring', 'summer', 'sand', 'winter', 'night'], LIGHT = ['none', 'brightness(1.05)', 'none', 'saturate(.9)', 'saturate(.85) brightness(.88)'];
+  // Left, top, width and height in parts of the picture's height, columns, pictures. Printed by tools/ui/make_web.py.
+  const MOVE = {kick: [-.2970, .4975, .3585, .5045, 4, 16], high: [-.0250, .5765, .2865, .1350, 4, 16], low: [-.0245, .5805, .2335, .1465, 4, 16], wall: [0.0350, 0.5665, 0.2060, 0.1915, 1, 1]};
+  const F = .5 / Math.tan(25 * Math.PI / 180), UP = Math.atan(.0928), CO = Math.cos(UP), SI = Math.sin(UP), SPOT = 11.3, WALL = 5.5, R = .11, FPS = 19, HIT = 8 / FPS;
+  const art = {}, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), late = (SPOT - WALL) / SPOT;
+  let W = 0, H = 0, P = 1, seen = false, raf = 0, last = 0, mode = 'wait', clock = 0, shot = null, ball, free = null, trail = [], ring = 0, keep, world = 0, row = 0, woke = 0, line = null, ready = false;
+  const see = (x, y, z) => { const a = y - 1.6, b = 17 - z, d = a * SI + b * CO, u = a * CO - b * SI; return [W / 2 + x / d * F * P, H - P + (.5 - u / d * F) * P, F * P / d]; };
+  function size() { const d = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; P = Math.max(H, W / 2.048); cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); paint(); }
+  function rest() { mode = 'wait'; clock = 0; shot = free = null; trail = []; ring = 0; ball = [0, R, SPOT]; keep = {move: 'high', side: 1, t: -1}; key.disabled = false; key.classList.add('rest'); paint(); }
+  function sprite(name, n, side = 1, lift = 0) {
+    const im = art[name], [l, t, w, h, cols] = MOVE[name]; if (!im || !im.naturalWidth) return;
+    const rows = Math.ceil(MOVE[name][5] / cols), sw = im.naturalWidth / cols, sh = im.naturalHeight / rows;
+    g.save(); g.translate(W / 2, H - P - lift); g.scale(side, 1); g.drawImage(im, n % cols * sw, Math.floor(n / cols) * sh, sw, sh, l * P, t * P, w * P, h * P); g.restore();
+  }
+  function shade(x, z, wide, a) { const [sx, sy, s] = see(x, 0, z); g.fillStyle = `rgba(30,20,60,${a})`; g.beginPath(); g.ellipse(sx, sy, wide * s, wide * s * .24, 0, 0, 6.3); g.fill(); }
+  function path(t) { const k = 4 * t * (1 - t); return [shot.x * t + shot.bend * k, Math.max(R, R + (shot.y - R) * t + shot.arc * k), SPOT * (1 - t)]; }
+  /* What becomes of a kick is known when it is struck. The picture only has to play it. */
+  function judge() {
+    const [x, y] = path(late); if (x > .32 && x < 2.2 && y < 2.08) return ['wall', late];
+    const ax = Math.abs(shot.x), h = shot.y, seenAt = shot.x + shot.bend * .55, s = Math.sign(seenAt) || 1;
+    shot.dive = Math.abs(seenAt) > .75 ? s : 0; shot.high = h > 1.15;
+    if (ax > 3.8 || h > 2.58) return ['miss', 1];
+    if (ax > 3.52 || h > 2.34) return ['post', 1];
+    if (!shot.dive) return ax < .6 && h < 2.05 ? ['save', .95] : ['goal', 1];
+    return Math.sign(shot.x) === s && ax > .3 && ax < 2.65 && Math.abs(h - (shot.high ? .9 + .36 * ax : .9 - .1 * ax)) < .62 ? ['save', .95] : ['goal', 1];
+  }
+  const aim = (x, y, b, time) => { shot = {x, y, bend: b, arc: .35 + .6 * y, time}; [shot.end, shot.at] = judge(); };
+  function auto() { for (let i = 0; i < 60; i++) { aim((Math.random() * 7 - 3.5), .5 + Math.random() * 1.7, Math.random() * 5 - 2.5, .95); if (shot.end === 'goal' && Math.abs(shot.bend) > 1) return; } }
+  function shout(text, win) {
+    const e = document.createElement('span'); e.className = 'shout' + (win ? ' win' : ''); e.textContent = text; bend.append(e);
+    move(e, [{scale: .2, rotate: '-9deg', opacity: 0}, {scale: 1.15, rotate: '-5deg', opacity: 1, offset: .16}, {scale: 1, rotate: '-5deg', offset: .26}, {scale: 1.04, rotate: '-5deg', opacity: 1, offset: .82}, {scale: 1.25, rotate: '-5deg', opacity: 0}], {duration: 1500}); setTimeout(() => e.remove(), 1600);
+  }
+  function over(what) {
+    const [x, y] = ball, s = Math.sign(shot.x) || 1; mode = 'free';
+    if (what === 'goal') {
+      free = [shot.x * .5, 0, -9]; ring = .001; row++; woke++; sound.play('k-net', .8); sound.play('k-cheer', .7, 1, .08); shout(['Goal!', 'Goal!', 'What a goal!', 'Unstoppable!'][Math.min(3, row - 1)], true);
+      say.textContent = row > 1 ? `${row} in a row. Next stop: ${NAME[(world + 1) % 5]}.` : `They heard that in ${NAME[(world + 1) % 5]}.`;
+      sky.puff(Math.min(60, 26 + row * 6), .5, .5, ['#ff5a36', '#ffc21a', '#ffffff', '#7cd9ea'], {wide: .42, high: .06, up: 260, push: 200, long: 1.5, paper: true}); setTimeout(travel, 1700); return;
+    }
+    row = 0; const told = {wall: ['Blocked!', 'The wall jumped. Bend it round them or lift it over.'], save: ['Saved!', 'He read it. Aim closer to the post, or fool him with a curve.'], post: ['The woodwork!', 'So close that the whole goal rang.'], miss: ['Missed!', 'Over the boards. A shorter swipe keeps it down.']}[what];
+    free = {wall: [(Math.random() - .5) * 4, 2.5, 6], save: [s * 5, 3, 5], post: [-s * 2.5, 1.5, 9], miss: [shot.x * .9, 1, -11]}[what]; shout(told[0]); say.textContent = told[1];
+    sound.play({wall: 'k-block', save: 'k-save', post: 'k-post', miss: 'k-air'}[what], .8); sound.play('k-ooh', .5, 1, .1); setTimeout(rest, 1900);
+  }
+  /* A goal wakes the next stadium: it fades in asleep, then its colours come back. */
+  function picture(n) { let i = box.querySelector(`[data-n="${n}"]`); if (!i) { i = put(dir + `world${n}.webp`, box); i.dataset.n = n; i.className = 'asleep'; } return i; }
+  async function travel() {
+    world = (world + 1) % 5; const i = picture(world), old = box.querySelector('.on'); await Promise.race([i.decode().catch(() => {}), wait(2500)]);
+    box.append(i); i.classList.add('asleep'); i.getBoundingClientRect(); i.classList.add('on'); sky.kind(AIR[world]); sound.tune(world === 4 ? ['k-night', 'k-crowd'] : ['curlabolt', 'k-crowd']); await wait(950);
+    old.classList.remove('on'); cv.style.filter = LIGHT[world]; i.classList.remove('asleep'); sound.play('k-chime' + world, .7);
+    say.textContent = woke === 5 ? 'All five are awake. You are welcome to stay.' : `${NAME[world]} ${world === 1 || world === 3 ? 'are' : 'is'} awake. Swipe up from the ball.`; rest(); picture((world + 1) % 5);
+  }
+  function paint() {
+    if (!W) return; g.clearRect(0, 0, W, H);
+    const kt = keep.t < 0 ? 0 : Math.min(15, Math.floor(keep.t * 17)), flying = mode === 'fly' || mode === 'free', t = flying && mode === 'fly' ? clock / shot.time : 1;
+    const draw = () => {
+      if (!ball) return; const [x, y, z] = ball; if (z < -2.2 && (y < 1.2 || shot && shot.end === 'miss' && z < -14)) return; shade(x, z, .2, .32 * clamp(1 - y / 5, .2, 1));
+      g.lineCap = 'round'; for (let i = 1; i < trail.length; i++) { const a = see(...trail[i - 1]), b = see(...trail[i]); g.strokeStyle = `rgba(255,255,255,${i / trail.length * .55})`; g.lineWidth = a[2] * .2 * i / trail.length; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
+      const [sx, sy, s] = see(x, y + .05, z), r = s * R * 1.55; if (art.ball) { g.save(); g.translate(sx, sy); g.rotate(clock * 9 * (flying ? 1 : 0)); g.drawImage(art.ball, -r, -r, r * 2, r * 2); g.restore(); }
+    };
+    if (ring > 0) { const [sx, sy, s] = see(shot.x, shot.y, -1); g.strokeStyle = `rgba(255,255,255,${Math.max(0, 1 - ring * 2)})`; for (let i = 0; i < 3; i++) { g.lineWidth = 3; g.beginPath(); for (let k = 0; k < 7; k++) { const q = (ring * 3.5 + i * .28) * s, a = k * Math.PI / 3; g.lineTo(sx + Math.cos(a) * q, sy + Math.sin(a) * q); } g.stroke(); } }
+    const deep = ball[2] < .5; if (deep) draw();
+    shade(keep.side * Math.min(1.5, Math.max(0, keep.t) * 3.2), .5, .42, .3); sprite(keep.move, kt, keep.side);
+    if (!deep && ball[2] < WALL) draw();
+    const hop = mode === 'fly' ? Math.max(0, Math.sin(clamp((t - .2) / .6, 0, 1) * Math.PI)) * .3 : 0; for (const x of [.65, 1.25, 1.85]) shade(x, WALL, .34, .32); sprite('wall', 0, 1, hop * see(0, 0, WALL)[2]);
+    if (!deep && ball[2] >= WALL && flying) draw();
+    const kn = mode === 'wait' ? 0 : Math.min(15, Math.floor((flying ? HIT + (mode === 'fly' ? clock : shot.time + clock) : clock) * FPS)), go = Math.min(1, kn / 8); shade(-.8 + go * .55, SPOT + .25 - go * .3, .42, .34); sprite('kick', kn);
+    if (!flying) draw();
+    if (line && line.length > 1) { g.strokeStyle = '#ffc21a'; g.lineWidth = 9; g.lineCap = g.lineJoin = 'round'; g.beginPath(); line.forEach(p => g.lineTo(p[0], p[1])); g.stroke(); }
+  }
+  function loop(now) {
+    raf = 0; const t = Math.min(.034, (now - last) / 1000 || .016); last = now; clock += t; if (ring) ring += t; if (keep.t >= 0) keep.t += t;
+    if (mode === 'run' && clock >= HIT) { mode = 'fly'; clock = 0; sound.play('k-kick', .9); sound.play('k-air', .4, 1, .05); }
+    if (mode === 'fly') {
+      const k = clock / shot.time; if (k > .4 && keep.t < 0 && shot.dive !== undefined && shot.dive) keep = {move: shot.high ? 'high' : 'low', side: shot.dive, t: 0};
+      ball = path(Math.min(shot.at, k)); trail.push(ball); if (trail.length > 15) trail.shift(); if (k >= shot.at) { over(shot.end); clock = 0; }
+    } else if (mode === 'free' && free) {
+      free[1] -= 13 * t; ball = ball.map((v, i) => v + free[i] * t); if (ball[1] < R) { ball[1] = R; free[1] *= -.55; free[0] *= .8; free[2] *= .8; }
+      if (shot.end === 'goal' && ball[2] < -1.5) { ball[2] = -1.5; free[2] = 0; free[0] *= .3; ball[0] = clamp(ball[0], -3.4, 3.4); } trail.shift();
+    }
+    paint(); if (mode !== 'wait' && seen) raf = requestAnimationFrame(loop);
+  }
+  function strike() { key.classList.remove('rest'); key.disabled = true; mode = 'run'; clock = 0; say.textContent = 'Here it comes.'; picture((world + 1) % 5); if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); } }
+  /* The swipe: where it points is where the ball goes, its length lifts, its curve bends, its speed drives. */
+  const at = e => { const q = cv.getBoundingClientRect(), k = W / q.width; return [(e.clientX - q.left) * k, (e.clientY - q.top) * k, e.timeStamp]; };
+  let swiped = false;
+  key.addEventListener('pointerdown', e => { swiped = false; if (mode !== 'wait' || e.button) return; line = [at(e)]; key.setPointerCapture(e.pointerId); key.classList.remove('rest'); });
+  key.addEventListener('pointermove', e => { if (!line) return; line.push(at(e)); paint(); });
+  key.addEventListener('pointercancel', () => { line = null; rest(); });
+  key.addEventListener('pointerup', () => {
+    if (!line) return; const l = line, a = l[0], b = l[l.length - 1], dx = b[0] - a[0], dy = a[1] - b[1], len = Math.hypot(dx, dy); line = null; paint(); if (len < P * .04) { key.classList.add('rest'); return; }
+    swiped = true; setTimeout(() => { swiped = false; }, 60); if (dy < P * .06) { say.textContent = 'Swipe up, toward the goal.'; key.classList.add('rest'); return; }
+    let off = 0; for (const p of l) { const o = ((p[0] - a[0]) * dy + (p[1] - a[1]) * dx) / len; if (Math.abs(o) > Math.abs(off)) off = o; }
+    aim(clamp(dx / dy * 4.4, -5.5, 5.5), clamp(.25 + (len / P - .12) * 5.2, .2, 3.3), clamp(off / len * 12, -3, 3), clamp(1.15 - len / P / Math.max(.05, (b[2] - a[2]) / 1000) * .13, .72, 1.1)); strike();
+  });
+  key.addEventListener('click', () => { if (swiped) { swiped = false; return; } if (mode === 'wait') { auto(); strike(); } });
+  function load() { if (ready) return; ready = true; box.firstElementChild.dataset.n = 0; for (const n of ['kick', 'high', 'low', 'wall', 'ball']) { const i = new Image(); i.onload = paint; i.src = dir + n + '.webp'; art[n] = i; } }
+  new IntersectionObserver(e => { seen = e[0].isIntersecting; if (seen) { load(); if (cv.clientWidth !== W || cv.clientHeight !== H) size(); if (mode !== 'wait' && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } } }, {rootMargin: '300px'}).observe(bend);
+  new ResizeObserver(() => { if (seen && (cv.clientWidth !== W || cv.clientHeight !== H)) size(); }).observe(bend);
+  rest();
+}
+
 /* WinBall: keep the ball up. Lengths are in hundredths of the picture's width. */
 const spot = $('#spot');
 if (spot) {
@@ -318,7 +423,7 @@ const spy = new IntersectionObserver(es => es.forEach(e => { const a = links.fin
 links.forEach(p => spy.observe(p[1]));
 
 /* A gate closes over this world and opens in the next one */
-const LOGO = {zomplunk: ['--lime', '/assets/zomplunk/logo.webp'], marblemau: ['--gold', '/assets/marblemau/logo.webp'], combobble: ['--sky', '/assets/combobble/logo.webp'], winball: ['--navy', '/assets/winball/word.webp']};
+const LOGO = {curlabolt: ['--coral', '/assets/curlabolt/logo.webp'], zomplunk: ['--lime', '/assets/zomplunk/logo.webp'], marblemau: ['--gold', '/assets/marblemau/logo.webp'], combobble: ['--sky', '/assets/combobble/logo.webp'], winball: ['--navy', '/assets/winball/word.webp']};
 let passing = false;
 async function pass(id) {
   passing = true; const to = document.getElementById(id), gate = document.createElement('div'), [tint, logo] = LOGO[id];

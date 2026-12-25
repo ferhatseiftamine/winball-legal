@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scanlyne | Puzzle and football games for Android</title>
-<meta name="description" content="Scanlyne makes Android games: Zomplunk (zombie match 3), Marblemau (marble shooter), Combobble (hexa block puzzle) and WinBall (online football).">
+<meta name="description" content="Scanlyne makes Android games: Zomplunk (zombie match 3), Marblemau (marbles), Combobble (hexa blocks), Curlabolt (free kicks) and WinBall (online football).">
 <meta name="theme-color" content="#2a0a63">
 <link rel="canonical" href="https://scanlyne.dev/">
-<meta property="og:title" content="Scanlyne: three new games are on the way">
-<meta property="og:description" content="Zomplunk, Marblemau and Combobble. Puzzle games for Android that play offline.">
+<meta property="og:title" content="Scanlyne: four new games are on the way">
+<meta property="og:description" content="Zomplunk, Marblemau, Combobble and Curlabolt. Games for Android that play offline.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://scanlyne.dev/">
 <meta property="og:image" content="https://scanlyne.dev/assets/share.jpg">
@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/assets/icon.png">
 <link rel="preload" href="/assets/fredoka.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/site.css?v=5">
+<link rel="stylesheet" href="/site.css?v=6">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -54,6 +54,7 @@
     <a href="#zomplunk" style="--on:var(--lime)"><img src="/assets/zomplunk/icon.webp" alt="" width="112" height="112"><span>Zomplunk</span></a>
     <a href="#marblemau" style="--on:var(--gold)"><img src="/assets/marblemau/icon.webp" alt="" width="112" height="112"><span>Marblemau</span></a>
     <a href="#combobble" style="--on:var(--sky)"><img src="/assets/combobble/icon.webp" alt="" width="112" height="112"><span>Combobble</span></a>
+    <a href="#curlabolt" style="--on:var(--coral)"><img src="/assets/curlabolt/icon.webp" alt="" width="112" height="112"><span>Curlabolt</span></a>
     <a href="#winball" style="--on:#fff"><img src="/assets/winball-small.webp" alt="" width="112" height="112"><span>WinBall</span></a>
   </nav>
 </header>
@@ -61,7 +62,7 @@
 <main>
 <section class="hero" id="games">
   <div class="say">
-    <h1>Three new games are on the way.</h1>
+    <h1>Four new games are on the way.</h1>
     <p>Scanlyne is a small independent studio. We make our own mobile games, start to finish. Pick one and try a piece of it right here. Our football game is already out, and <a href="#winball">WinBall 2.0</a> has just landed.</p>
   </div>
   <div class="cast">
@@ -79,6 +80,11 @@
       <span class="ground"></span>
       <img class="who" src="/assets/combobble/mim.webp" alt="Mim, a small bee queen with a honey dipper" width="703" height="900">
       <img class="name" src="/assets/combobble/logo.webp" alt="Combobble" width="760" height="448">
+    </a>
+    <a class="card cur" href="#curlabolt">
+      <span class="ground"></span>
+      <img class="who" src="/assets/curlabolt/hero.webp" alt="A robot footballer in a red shirt with a long white scarf" width="630" height="900">
+      <img class="name" src="/assets/curlabolt/logo.webp" alt="Curlabolt" width="900" height="377">
     </a>
   </div>
 </section>
@@ -214,6 +220,43 @@
   </div>
 </section>
 
+<section class="game k" id="curlabolt">
+  <div class="scene" id="bend">
+    <div class="worlds" aria-hidden="true"><img class="on" src="/assets/curlabolt/world0.webp" alt="" width="2048" height="1000" loading="lazy"></div>
+    <canvas class="play" aria-hidden="true"></canvas>
+    <canvas class="air" aria-hidden="true"></canvas>
+    <div class="lead">
+      <h2><img src="/assets/curlabolt/logo.webp" alt="Curlabolt" width="900" height="377" loading="lazy"></h2>
+      <p class="big">Five great stadiums fell silent. One good kick wakes the next.</p>
+      <p class="note" id="bendsay" role="status">Swipe up from the ball. Bend your swipe and the ball bends too.</p>
+    </div>
+    <button class="swipe" id="swipe" type="button" aria-label="Take the free kick"><i></i></button>
+  </div>
+  <figure class="film cine">
+    <video controls playsinline preload="none" poster="/assets/curlabolt/trailer.webp" width="1280" height="720" aria-label="Trailer of Curlabolt">
+      <source src="/assets/curlabolt/trailer.mp4" type="video/mp4">
+    </video>
+    <figcaption>The trailer, filmed inside the game. 58 seconds, with music.</figcaption>
+  </figure>
+  <div class="in duo">
+    <div class="copy">
+      <p class="big">One ball, one wall and one keeper who will not make it easy. The shape of your swipe becomes the flight of the ball.</p>
+      <ul class="facts">
+        <li>Curl it round the wall, dip it under the bar, or lift it onto a team-mate’s head</li>
+        <li>Walls that jump, wind that pushes, gold rings that pay extra</li>
+        <li>50 levels in five painted worlds, a daily challenge and an endless run</li>
+        <li>Stop at any time and carry on at the same kick</li>
+      </ul>
+      <p class="when">Coming to Android. Plays offline. <a href="/curlabolt/">More about Curlabolt</a></p>
+    </div>
+    <ul class="shots fan" tabindex="0" aria-label="Pictures from Curlabolt">
+      <li><img src="/assets/curlabolt/header.webp" alt="A robot player heads the ball toward the goal" width="540" height="960" loading="lazy"><span>Find a head</span></li>
+      <li><img src="/assets/curlabolt/goal.webp" alt="The ball is in the net and the word Goal bursts over the stadium" width="540" height="960" loading="lazy"><span>Hit the net</span></li>
+      <li><img src="/assets/curlabolt/aim.webp" alt="The striker lines up a free kick in a stadium among the stars" width="540" height="960" loading="lazy"><span>Reach the stars</span></li>
+    </ul>
+  </div>
+</section>
+
 <section class="game w" id="winball">
   <div class="scene" id="spot">
     <div class="lead">
@@ -300,10 +343,11 @@
       <p>Independent mobile games.<br>Scanlyne is the developer name of Kokoro Studio LLC.<br>© 2026 Kokoro Studio LLC. All rights reserved.</p>
     </div>
     <div>
-      <b>Zomplunk, Marblemau, Combobble</b>
+      <b>Zomplunk, Marblemau, Combobble, Curlabolt</b>
       <a href="/zomplunk/privacy/">Zomplunk privacy</a>
       <a href="/marblemau/privacy/">Marblemau privacy</a>
       <a href="/combobble/privacy/">Combobble privacy</a>
+      <a href="/curlabolt/privacy/">Curlabolt privacy</a>
     </div>
     <div>
       <b>WinBall</b>
@@ -319,6 +363,6 @@
   <span>Sound is off</span>
 </button>
 
-<script src="/site.js?v=4" defer></script>
+<script src="/site.js?v=5" defer></script>
 </body>
 </html>
