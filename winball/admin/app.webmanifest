@@ -1,0 +1,30 @@
+{
+ "id": "/winball/admin/",
+ "name": "WinBall admin",
+ "short_name": "WB admin",
+ "start_url": "/winball/admin/",
+ "scope": "/winball/admin/",
+ "display": "standalone",
+ "background_color": "#040a1a",
+ "theme_color": "#040a1a",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

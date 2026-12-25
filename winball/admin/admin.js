@@ -72,7 +72,7 @@ export function start(root, db) {
   function door(u = null) {
     root.replaceChildren(el("main", { className: "door" },
       el("h1", {}, "WinBall ", el("b", {}, "admin")),
-      u ? [el("p", {}, `${u.email} has no access.`), el("p", { className: "soft" }, "Its ID, in case it should get access:"), el("code", {}, u.id),
+      u ? [el("p", {}, `${u.email} has no access.`), el("p", { className: "soft" }, "Its ID, in case it should get access:"), el("code", {}, u.id), button("Copy the ID", () => navigator.clipboard.writeText(u.id).then(() => say("Copied."), () => say("Hold the ID to copy it.", true))),
         button("Use another account", async () => { await db.signOut(); }, "")]
         : [el("p", {}, "Sign in with the Google account of the studio."), button("Sign in with Google", async () => {
           try { await db.signIn(); } catch (e) { if (!/popup-closed|cancelled/.test(e?.code ?? "")) say("Sign-in failed: " + (e?.code ?? e?.message ?? e), true); }
@@ -113,9 +113,9 @@ export function start(root, db) {
     const found = el("ul", { className: "found" });
     const input = el("input", { type: "search", placeholder: "Name of the player", autocomplete: "off", value: vip.typed, attr: { "aria-label": "Name of the player" }, oninput: () => { vip.typed = input.value; found.refresh(); } });
     found.refresh = () => {
-      const hits = R.search(data.board, input.value);
-      found.replaceChildren(...hits.slice(0, 8).map((p) => el("li", {}, el("button", { type: "button", onclick: () => pick(p) }, line(p)))),
-        ...(hits.length > 8 ? [el("li", { className: "soft" }, `and ${hits.length - 8} more, type more letters`)] : hits.length ? [] : [el("li", { className: "soft" }, "Nobody with this name has played yet.")]));
+      const hits = R.search(data.board, input.value), most = input.value.trim() ? 8 : 4;
+      found.replaceChildren(...hits.slice(0, most).map((p) => el("li", {}, el("button", { type: "button", onclick: () => pick(p) }, line(p)))),
+        ...(hits.length > most ? [el("li", { className: "soft" }, `and ${hits.length - most} more, type the name`)] : hits.length ? [] : [el("li", { className: "soft" }, "Nobody with this name has played yet.")]));
     };
     found.refresh();
     box.append(input, found);
