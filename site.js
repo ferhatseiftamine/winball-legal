@@ -34,8 +34,8 @@ const sound = (() => {
     if (on) { ctx.resume(); play('ident', .55); }
     mix();
   }
-  if (key && (window.AudioContext || window.webkitAudioContext)) { key.hidden = false; key.addEventListener('click', flip); document.addEventListener('visibilitychange', () => { if (ctx) document.hidden ? ctx.suspend() : on && ctx.resume(); }); }
-  return {play, world: n => { if (n !== here) { here = n; mix(); } }, hush: q => { quiet = q; mix(); }, tune: list => { OWN.curlabolt = list; mix(); }};
+  if (key && (window.AudioContext || window.webkitAudioContext)) { key.hidden = false; key.classList.add('idle'); key.addEventListener('click', flip); document.addEventListener('visibilitychange', () => { if (ctx) document.hidden ? ctx.suspend() : on && ctx.resume(); }); }
+  return {play, world: n => { if (n !== here) { here = n; mix(); } if (key) key.classList.toggle('idle', !n); }, hush: q => { quiet = q; mix(); }, tune: list => { OWN.curlabolt = list; mix(); }};
 })();
 
 /* What floats in the air of a world. Few soft shapes, only while the scene is on screen. */
@@ -93,7 +93,7 @@ function air(box, kind) {
 const pit = $('#pit');
 if (pit) {
   const cv = pit.querySelector('.pile'), g = cv.getContext('2d'), sky = air(pit, 'feather'), key = $('#hatch'), say = $('#pitsay');
-  const art = new Image(), pip = new Image(), glad = new Image();
+  const art = new Image(), pip = new Image(), glad = new Image(), walls = [new Image(), new Image()];
   let moan = 0, W = 0, H = 0, R = 30, gap = 0, floor = 0, open = 0, state = 'fill', bodies = [], due = 0, seen = false, raf = 0, last = 0, calm = 0, total = 0;
   const slope = x => { const d = Math.max(0, Math.abs(x - W / 2) - gap); return floor - d * .2; };
   function size() {
@@ -133,6 +133,7 @@ if (pit) {
   function paint() {
     g.clearRect(0, 0, W, H);
     const back = g.createLinearGradient(0, 0, 0, H); back.addColorStop(0, '#4a24a0'); back.addColorStop(1, '#170836'); g.fillStyle = back; g.fillRect(0, 0, W, H);
+    walls.forEach((i, n) => { if (!i.naturalWidth) return; const w = H * i.naturalWidth / i.naturalHeight, out = w - Math.min(w, W * (W < 700 ? .075 : .17)); g.drawImage(i, n ? W - w + out : -out, 0, w, H); });
     const s = R * 2.9;
     if (art.naturalWidth) for (const b of bodies) {
       const w = art.naturalWidth / 6, h = art.naturalHeight / 4;
@@ -170,7 +171,7 @@ if (pit) {
     if (hit) { wake(); if (performance.now() - moan > 700) { moan = performance.now(); sound.play('z-groan' + Math.floor(Math.random() * 3), .4, .9 + Math.random() * .3); } }
   });
   key.addEventListener('click', () => { if (state !== 'fill') return; state = 'open'; due = 0; key.disabled = true; say.textContent = 'There they go.'; sound.play('z-hatch', .7); sound.play('z-fall', .7, 1, .12); sky.puff(20, .5, .96, ['#ffffff', '#c9b2ff', '#a5dc3c'], {wide: .12, up: 420, push: 240}); wake(); });
-  new IntersectionObserver(e => { seen = e[0].isIntersecting; if (seen) { if (!art.src) { art.src = '/assets/zomplunk/horde.webp'; pip.src = '/assets/zomplunk/pip-shout.webp'; glad.src = '/assets/zomplunk/pip.webp'; } size(); wake(); } }).observe(pit);
+  new IntersectionObserver(e => { seen = e[0].isIntersecting; if (seen) { if (!art.src) { art.src = '/assets/zomplunk/horde.webp'; pip.src = '/assets/zomplunk/pip-shout.webp'; glad.src = '/assets/zomplunk/pip.webp'; walls[0].src = '/assets/zomplunk/wall-left.webp'; walls[1].src = '/assets/zomplunk/wall-right.webp'; walls.forEach(i => i.onload = wake); } size(); wake(); } }).observe(pit);
   new ResizeObserver(() => { if (seen) size(); }).observe(pit);
 }
 
@@ -385,10 +386,6 @@ if (spot) {
   ball.classList.add('rest');
 }
 
-/* The strip of seasons folds open under the pointer or finger */
-const fold = [...document.querySelectorAll('.fold li')];
-fold.forEach(li => ['pointerenter', 'click', 'focusin'].forEach(n => li.addEventListener(n, () => fold.forEach(o => o.classList.toggle('on', o === li)))));
-
 /* The characters lean toward the pointer or finger */
 const cast = [...document.querySelectorAll('.who, .lean')].map(e => ({e, x: 0, y: 0, tx: 0, ty: 0}));
 if (cast.length && !still.matches) {
@@ -445,6 +442,9 @@ document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'); if (!a || !LOGO[a.hash.slice(1)] || still.matches || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
   e.preventDefault(); if (!passing) pass(a.hash.slice(1));
 });
+
+/* A film starts from its big button, the browser's own controls come with it */
+document.querySelectorAll('.film .go').forEach(b => { const v = b.parentElement.querySelector('video'); b.addEventListener('click', () => { b.hidden = true; v.controls = true; v.play().catch(() => {}); v.focus({preventScroll: true}); }); v.addEventListener('ended', () => { v.controls = false; b.hidden = false; v.load(); }); });
 
 /* WinBall soundtrack */
 const list = [...document.querySelectorAll('.player button')], seek = $('#seek');

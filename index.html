@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scanlyne | Puzzle and football games for Android</title>
 <meta name="description" content="Scanlyne makes Android games: Zomplunk (zombie match 3), Marblemau (marbles), Combobble (hexa blocks), Curlabolt (free kicks) and WinBall (online football).">
-<meta name="theme-color" content="#2a0a63">
+<meta name="theme-color" content="#12042c">
 <link rel="canonical" href="https://scanlyne.dev/">
-<meta property="og:title" content="Scanlyne: four new games are on the way">
+<meta property="og:title" content="Scanlyne: three new games are out">
 <meta property="og:description" content="Zomplunk, Marblemau, Combobble and Curlabolt. Games for Android that play offline.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://scanlyne.dev/">
@@ -16,8 +16,9 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/assets/icon.png">
-<link rel="preload" href="/assets/fredoka.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="/site.css?v=6">
+<link rel="preload" href="/assets/head.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/assets/text.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/site.css?v=9">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -57,36 +58,39 @@
     <a href="#curlabolt" style="--on:var(--coral)"><img src="/assets/curlabolt/icon.webp" alt="" width="112" height="112"><span>Curlabolt</span></a>
     <a href="#winball" style="--on:#fff"><img src="/assets/winball-small.webp" alt="" width="112" height="112"><span>WinBall</span></a>
   </nav>
+  <button class="hear" id="hear" type="button" aria-pressed="false" hidden>
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/><path class="wave" d="M16 8.5q2.6 3.5 0 7M18.7 5.8q5 6.200 0 12.400" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="mute" d="M16.500 9.500l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    <span>Sound is off</span>
+  </button>
+  <a class="all" href="https://play.google.com/store/apps/dev?id=8243976441651935076">Google Play</a>
 </header>
 
 <main>
 <section class="hero" id="games">
-  <div class="say">
-    <h1>Four new games are on the way.</h1>
-    <p>Scanlyne is a small independent studio. We make our own mobile games, start to finish. Pick one and try a piece of it right here. Our football game is already out, and <a href="#winball">WinBall 2.0</a> has just landed.</p>
+  <i class="field"></i>
+  <div class="key">
+    <div class="say">
+      <h1>Three new games are out.</h1>
+      <p>Zomplunk, Marblemau and Combobble are on Google Play now. Try a piece of each right here on the page.</p>
+      <div class="get">
+        <a class="clay" href="https://play.google.com/store/apps/dev?id=8243976441651935076">See them on Google Play</a>
+        <a class="more" href="#zomplunk">Try one here</a>
+      </div>
+    </div>
+    <div class="cast">
+      <img class="who robot" src="/assets/curlabolt/hero-poster.webp" srcset="/assets/curlabolt/hero-poster-s.webp 388w, /assets/curlabolt/hero-poster.webp 667w" sizes="(max-width:900px) 52vw, 32vw" alt="The robot footballer of Curlabolt volleys a ball" width="667" height="1100">
+      <img class="who pip" src="/assets/zomplunk/pip-poster.webp" srcset="/assets/zomplunk/pip-poster-s.webp 361w, /assets/zomplunk/pip-poster.webp 621w" sizes="(max-width:900px) 46vw, 28vw" alt="Pip from Zomplunk leaps with one fist up" width="621" height="1100">
+      <img class="who bee" src="/assets/combobble/mim-poster.webp" srcset="/assets/combobble/mim-poster-s.webp 473w, /assets/combobble/mim-poster.webp 813w" sizes="(max-width:900px) 42vw, 26vw" alt="Mim, the bee queen from Combobble, swings a honey dipper" width="813" height="1100">
+      <img class="who cat" src="/assets/marblemau/mau-poster.webp" srcset="/assets/marblemau/mau-poster-s.webp 502w, /assets/marblemau/mau-poster.webp 863w" sizes="(max-width:900px) 46vw, 28vw" alt="Mau, the cat from Marblemau, pounces with both paws" width="863" height="1100">
+    </div>
   </div>
-  <div class="cast">
-    <a class="card zom" href="#zomplunk">
-      <span class="ground"></span>
-      <img class="who" src="/assets/zomplunk/pip.webp" alt="Pip, a survivor in an orange jacket, waving" width="591" height="900">
-      <img class="name" src="/assets/zomplunk/logo.webp" alt="Zomplunk" width="760" height="526">
-    </a>
-    <a class="card mau" href="#marblemau">
-      <span class="ground"></span>
-      <img class="who" src="/assets/marblemau/mau.webp" alt="Mau, a black cat with a golden headdress" width="900" height="831">
-      <img class="name" src="/assets/marblemau/logo.webp" alt="Marblemau" width="900" height="275">
-    </a>
-    <a class="card com" href="#combobble">
-      <span class="ground"></span>
-      <img class="who" src="/assets/combobble/mim.webp" alt="Mim, a small bee queen with a honey dipper" width="703" height="900">
-      <img class="name" src="/assets/combobble/logo.webp" alt="Combobble" width="760" height="448">
-    </a>
-    <a class="card cur" href="#curlabolt">
-      <span class="ground"></span>
-      <img class="who" src="/assets/curlabolt/hero.webp" alt="A robot footballer in a red shirt with a long white scarf" width="630" height="900">
-      <img class="name" src="/assets/curlabolt/logo.webp" alt="Curlabolt" width="900" height="377">
-    </a>
-  </div>
+  <ul class="bar" aria-label="Our games">
+    <li><a href="#zomplunk"><img src="/assets/zomplunk/icon.webp" alt="" width="112" height="112"><span><b>Zomplunk</b>Zombie match 3</span></a></li>
+    <li><a href="#marblemau"><img src="/assets/marblemau/icon.webp" alt="" width="112" height="112"><span><b>Marblemau</b>Marble shooter</span></a></li>
+    <li><a href="#combobble"><img src="/assets/combobble/icon.webp" alt="" width="112" height="112"><span><b>Combobble</b>Hexa block puzzle</span></a></li>
+    <li><a href="#winball"><img src="/assets/winball-small.webp" alt="" width="112" height="112"><span><b>WinBall</b>Online football</span></a></li>
+    <li><a href="#curlabolt"><img src="/assets/curlabolt/icon.webp" alt="" width="112" height="112"><span><b>Curlabolt</b>Coming next</span></a></li>
+  </ul>
 </section>
 
 <section class="game z" id="zomplunk">
@@ -100,30 +104,32 @@
       <p class="note" id="pitsay" role="status">Poke them, or let them drop.</p>
     </div>
   </div>
-  <div class="bento">
-    <figure class="film">
-      <video controls playsinline preload="none" poster="/assets/zomplunk/film.webp" width="540" height="960" aria-label="Opening film of Zomplunk">
+  <div class="in intro">
+    <h3>The zombie match&nbsp;3 where you dig.</h3>
+    <div>
+      <p>Line up three to dig a hole in the wall below. Every hole lets the horde slump into it. Reach the hatch and they all go down.</p>
+      <div class="get">
+        <a class="clay" href="https://play.google.com/store/apps/details?id=com.scanlyne.zomplunk&amp;referrer=utm_source%3Dscanlyne.dev%26utm_medium%3Dwebsite">Get it on Google Play</a>
+        <a class="more" href="/zomplunk/">More about Zomplunk</a>
+      </div>
+    </div>
+  </div>
+  <ul class="in phones" tabindex="0" aria-label="Film and pictures from Zomplunk">
+    <li><figure class="film">
+      <video playsinline preload="none" poster="/assets/zomplunk/film.webp" width="540" height="960" aria-label="Opening film of Zomplunk">
         <source src="/assets/zomplunk/film.mp4" type="video/mp4">
       </video>
-      <figcaption>How Pip got stuck. The opening film, 18 seconds, with sound.</figcaption>
-    </figure>
-    <div class="tile">
-      <p class="big">Line up three to dig a hole in the wall below. Every hole lets the horde slump into it. Reach the hatch and they all go down.</p>
-      <ul class="facts">
-        <li>Nine kinds of walls, with lava, broken pipes, lifts and cats to free</li>
-        <li>The horde really tumbles, piles up and gets washed away</li>
-        <li>Stuck? A hint shows a good move, and big moves earn you more</li>
-        <li>New levels keep coming after the story ends</li>
-        <li>Everything is modelled like a clay film, and nobody gets hurt</li>
-      </ul>
-      <p class="when">Coming to Android. Plays offline. <a href="/zomplunk/">More about Zomplunk</a></p>
-    </div>
-    <ul class="shots" tabindex="0" aria-label="Pictures from Zomplunk">
-      <li><img src="/assets/zomplunk/fall.webp" alt="The horde pours through a dug tunnel while Pip cheers beside a rescued cat" width="540" height="960" loading="lazy"><span>Dig, and they fall</span></li>
-      <li><img src="/assets/zomplunk/lava.webp" alt="Lava flows through the wall" width="540" height="960" loading="lazy"><span>Lead the lava</span></li>
-      <li><img src="/assets/zomplunk/pipes.webp" alt="Water runs through joined pipes and washes the zombies out" width="540" height="960" loading="lazy"><span>Join the pipes</span></li>
-    </ul>
-  </div>
+      <button class="go" type="button" aria-label="Play the opening film of Zomplunk"></button>
+    </figure><span>The opening film, 18 seconds</span></li>
+    <li><img src="/assets/zomplunk/fall.webp" alt="The horde pours through a dug tunnel while Pip cheers beside a rescued cat" width="540" height="960" loading="lazy"><span>Dig, and they fall</span></li>
+    <li><img src="/assets/zomplunk/lava.webp" alt="Lava flows through the wall" width="540" height="960" loading="lazy"><span>Lead the lava</span></li>
+    <li><img src="/assets/zomplunk/pipes.webp" alt="Water runs through joined pipes and washes the zombies out" width="540" height="960" loading="lazy"><span>Join the pipes</span></li>
+  </ul>
+  <ul class="in points">
+    <li><b>Nine kinds of walls</b>Lava, broken pipes, lifts, and cats to free.</li>
+    <li><b>A horde that tumbles</b>The zombies fall, pile up and get washed away.</li>
+    <li><b>It keeps going</b>New levels come after the story ends. Plays offline.</li>
+  </ul>
 </section>
 
 <section class="game m" id="marblemau">
@@ -141,46 +147,43 @@
       <img class="cat lean" src="/assets/marblemau/mau.webp" alt="" width="900" height="831" loading="lazy">
     </button>
   </div>
-  <div class="in duo">
+  <div class="in side">
     <div class="copy">
-      <p class="big">Aim from Mau’s crown and match three before Apep reaches the sun gate. Pick the right spot and one shot clears twice.</p>
-      <ul class="facts">
-        <li>20 hand-built levels from Temple Grove to Ember Peak, then new trails without end</li>
-        <li>Free the kittens on some levels. Tiptoe on others, while Apep is asleep</li>
-        <li>A daily puzzle you can take your time over</li>
-        <li>Relaxed pace slows Apep down whenever you like</li>
+      <h3>A marble shooter with a cat on guard.</h3>
+      <p>Aim from Mau’s crown and match three before Apep reaches the sun gate. Pick the right spot and one shot clears twice.</p>
+      <div class="get">
+        <a class="clay" href="https://play.google.com/store/apps/details?id=com.scanlyne.marblemau&amp;referrer=utm_source%3Dscanlyne.dev%26utm_medium%3Dwebsite">Get it on Google Play</a>
+        <a class="more" href="/marblemau/">More about Marblemau</a>
+      </div>
+      <ul class="points tall">
+        <li><b>20 hand-built levels</b>From Temple Grove to Ember Peak, then new trails without end.</li>
+        <li><b>Your own pace</b>Slow Apep down whenever you like, or take your time over the daily puzzle.</li>
       </ul>
-      <p class="when">Coming to Android. Plays offline. <a href="/marblemau/">More about Marblemau</a></p>
     </div>
-    <ul class="shots fan" tabindex="0" aria-label="Pictures from Marblemau">
+    <ul class="phones three" tabindex="0" aria-label="Film and pictures from Marblemau">
       <li><img src="/assets/marblemau/kittens.webp" alt="Kittens caught between marbles" width="540" height="960" loading="lazy"><span>Free the kittens</span></li>
+      <li><figure class="film">
+        <video playsinline preload="none" poster="/assets/marblemau/film.webp" width="540" height="960" aria-label="Opening film of Marblemau">
+          <source src="/assets/marblemau/film.mp4" type="video/mp4">
+          <track kind="captions" src="/assets/marblemau/film.vtt" srclang="en" label="English" default>
+        </video>
+        <button class="go" type="button" aria-label="Play the opening film of Marblemau"></button>
+      </figure><span>The opening film</span></li>
       <li><img src="/assets/marblemau/combo.webp" alt="A double match on the first level" width="540" height="960" loading="lazy"><span>One shot, two matches</span></li>
-      <li><img src="/assets/marblemau/asleep.webp" alt="Apep sleeps on a spiral track" width="540" height="960" loading="lazy"><span>Let him sleep</span></li>
     </ul>
   </div>
-  <div class="bento flip">
-    <div class="tile">
-      <p class="big">Three matches charge a power. It works once, so use it now or keep it for a tight spot.</p>
-    </div>
-    <figure class="film">
-      <video controls playsinline preload="none" poster="/assets/marblemau/film.webp" width="540" height="960" aria-label="Opening film of Marblemau">
-        <source src="/assets/marblemau/film.mp4" type="video/mp4">
-        <track kind="captions" src="/assets/marblemau/film.vtt" srclang="en" label="English" default>
-      </video>
-      <figcaption>How the kittens got caught. The opening film, 31 seconds, with sound.</figcaption>
-    </figure>
-    <ul class="powers" aria-label="The powers in Marblemau">
-      <li><img src="/assets/marblemau/phoenix.webp" alt="A bird of fire flies through the chain" width="800" height="600" loading="lazy"><b>Phoenix</b> burns every row in its path</li>
-      <li><img src="/assets/marblemau/flood.webp" alt="A wave runs along the track" width="800" height="600" loading="lazy"><b>Flood</b> pushes Apep back up the track</li>
-      <li><img src="/assets/marblemau/sandstorm.webp" alt="A whirl of sand lifts the marbles" width="800" height="600" loading="lazy"><b>Sandstorm</b> sorts the marbles by color</li>
-      <li><img src="/assets/marblemau/star-power.webp" alt="A star bursts on the track" width="800" height="600" loading="lazy"><b>Falling star</b> lands wherever you tap</li>
-    </ul>
-  </div>
+  <ul class="in powers" tabindex="0" aria-label="The powers in Marblemau">
+    <li><img src="/assets/marblemau/phoenix.webp" alt="A bird of fire flies through the chain" width="800" height="600" loading="lazy"><b>Phoenix</b>Burns every row in its path</li>
+    <li><img src="/assets/marblemau/flood.webp" alt="A wave runs along the track" width="800" height="600" loading="lazy"><b>Flood</b>Pushes Apep back up the track</li>
+    <li><img src="/assets/marblemau/sandstorm.webp" alt="A whirl of sand lifts the marbles" width="800" height="600" loading="lazy"><b>Sandstorm</b>Sorts the marbles by color</li>
+    <li><img src="/assets/marblemau/star-power.webp" alt="A star bursts on the track" width="800" height="600" loading="lazy"><b>Falling star</b>Lands wherever you tap</li>
+  </ul>
 </section>
 
 <section class="game c" id="combobble">
   <div class="scene" id="comb">
     <i class="lights"></i>
+    <i class="hills"></i>
     <canvas class="air" aria-hidden="true"></canvas>
     <img class="sky sun" src="/assets/combobble/sun.webp" alt="" width="260" height="294" loading="lazy">
     <img class="sky cl1" src="/assets/combobble/cloud.webp" alt="" width="273" height="158" loading="lazy">
@@ -197,32 +200,34 @@
     </div>
     <div class="ledge" aria-hidden="true"></div>
   </div>
-  <div class="in rows">
-    <div class="copy">
-      <p class="big">When six cells stand around one, the ring closes and all six go. What was in the middle decides the rest.</p>
-      <div>
-        <ul class="facts">
-          <li>280 levels through four seasons, more after that, and Endless</li>
-          <li>Tap a piece to turn it. Your three pieces always fit in some order</li>
-          <li>Rain, storms, snow and northern lights that answer to your moves</li>
-          <li>No timer. Hints are fireflies you free from the comb</li>
-        </ul>
-        <p class="when">Coming to Android. Plays offline. <a href="/combobble/">More about Combobble</a></p>
+  <div class="in intro">
+    <h3>The hexa block puzzle where six surround one.</h3>
+    <div>
+      <p>When six cells stand around one, the ring closes and all six go. What was in the middle decides the rest.</p>
+      <div class="get">
+        <a class="clay" href="https://play.google.com/store/apps/details?id=com.scanlyne.combobble&amp;referrer=utm_source%3Dscanlyne.dev%26utm_medium%3Dwebsite">Get it on Google Play</a>
+        <a class="more" href="/combobble/">More about Combobble</a>
       </div>
     </div>
-    <ul class="fold" aria-label="Pictures from Combobble">
-      <li class="on"><button type="button"><img src="/assets/combobble/ring.webp" alt="A ring closes around a bee" width="540" height="960" loading="lazy"><span>Six around one</span></button></li>
-      <li><button type="button"><img src="/assets/combobble/storm.webp" alt="Mim under a leaf in a summer storm" width="540" height="960" loading="lazy"><span>Play through the storm</span></button></li>
-      <li><button type="button"><img src="/assets/combobble/autumn.webp" alt="An autumn comb with a hornet" width="540" height="960" loading="lazy"><span>Catch the hornet</span></button></li>
-      <li><button type="button"><img src="/assets/combobble/aurora.webp" alt="A frozen comb at night" width="540" height="960" loading="lazy"><span>Melt the frost</span></button></li>
-      <li><button type="button"><img src="/assets/combobble/endless.webp" alt="An empty comb after a huge chain, with the word Royal" width="540" height="960" loading="lazy"><span>Go for Royal</span></button></li>
-    </ul>
   </div>
+  <ul class="in phones five" tabindex="0" aria-label="Pictures from Combobble">
+    <li><img src="/assets/combobble/ring.webp" alt="A ring closes around a bee" width="540" height="960" loading="lazy"><span>Six around one</span></li>
+    <li><img src="/assets/combobble/storm.webp" alt="Mim under a leaf in a summer storm" width="540" height="960" loading="lazy"><span>Play through the storm</span></li>
+    <li><img src="/assets/combobble/autumn.webp" alt="An autumn comb with a hornet" width="540" height="960" loading="lazy"><span>Catch the hornet</span></li>
+    <li><img src="/assets/combobble/aurora.webp" alt="A frozen comb at night" width="540" height="960" loading="lazy"><span>Melt the frost</span></li>
+    <li><img src="/assets/combobble/endless.webp" alt="An empty comb after a huge chain, with the word Royal" width="540" height="960" loading="lazy"><span>Go for Royal</span></li>
+  </ul>
+  <ul class="in points">
+    <li><b>280 levels, four seasons</b>Then more after that, and Endless.</li>
+    <li><b>No timer</b>Tap a piece to turn it. Your three pieces always fit in some order.</li>
+    <li><b>Weather that answers</b>Rain, storms, snow and northern lights follow your moves.</li>
+  </ul>
 </section>
 
 <section class="game k" id="curlabolt">
   <div class="scene" id="bend">
     <div class="worlds" aria-hidden="true"><img class="on" src="/assets/curlabolt/world0.webp" alt="" width="2048" height="1000" loading="lazy"></div>
+    <i class="dusk"></i>
     <canvas class="play" aria-hidden="true"></canvas>
     <canvas class="air" aria-hidden="true"></canvas>
     <div class="lead">
@@ -232,29 +237,29 @@
     </div>
     <button class="swipe" id="swipe" type="button" aria-label="Take the free kick"><i></i></button>
   </div>
-  <figure class="film cine">
-    <video controls playsinline preload="none" poster="/assets/curlabolt/trailer.webp" width="1280" height="720" aria-label="Trailer of Curlabolt">
-      <source src="/assets/curlabolt/trailer.mp4" type="video/mp4">
-    </video>
-    <figcaption>The trailer, filmed inside the game. 58 seconds, with music.</figcaption>
-  </figure>
-  <div class="in duo">
+  <div class="in side">
     <div class="copy">
-      <p class="big">One ball, one wall and one keeper who will not make it easy. The shape of your swipe becomes the flight of the ball.</p>
-      <ul class="facts">
-        <li>Curl it round the wall, dip it under the bar, or lift it onto a team-mate’s head</li>
-        <li>Walls that jump, wind that pushes, gold rings that pay extra</li>
-        <li>50 levels in five painted worlds, a daily challenge and an endless run</li>
-        <li>Stop at any time and carry on at the same kick</li>
+      <h3>Free kicks that bend the way you swipe.</h3>
+      <p>One ball, one wall and one keeper who will not make it easy. The shape of your swipe becomes the flight of the ball.</p>
+      <div class="get"><span class="soon">Coming to Android</span><a class="more" href="/curlabolt/">More about Curlabolt</a></div>
+      <ul class="points tall">
+        <li><b>50 levels in five painted worlds</b>With a daily challenge and an endless run.</li>
+        <li><b>More than one way in</b>Curl it round the wall, dip it under the bar, or lift it onto a team-mate’s head.</li>
       </ul>
-      <p class="when">Coming to Android. Plays offline. <a href="/curlabolt/">More about Curlabolt</a></p>
     </div>
-    <ul class="shots fan" tabindex="0" aria-label="Pictures from Curlabolt">
+    <ul class="phones three" tabindex="0" aria-label="Pictures from Curlabolt">
       <li><img src="/assets/curlabolt/header.webp" alt="A robot player heads the ball toward the goal" width="540" height="960" loading="lazy"><span>Find a head</span></li>
       <li><img src="/assets/curlabolt/goal.webp" alt="The ball is in the net and the word Goal bursts over the stadium" width="540" height="960" loading="lazy"><span>Hit the net</span></li>
       <li><img src="/assets/curlabolt/aim.webp" alt="The striker lines up a free kick in a stadium among the stars" width="540" height="960" loading="lazy"><span>Reach the stars</span></li>
     </ul>
   </div>
+  <figure class="film cine">
+    <video playsinline preload="none" poster="/assets/curlabolt/trailer.webp" width="1280" height="720" aria-label="Trailer of Curlabolt">
+      <source src="/assets/curlabolt/trailer.mp4" type="video/mp4">
+    </video>
+    <button class="go" type="button" aria-label="Play the trailer of Curlabolt"></button>
+    <figcaption>The trailer, filmed inside the game</figcaption>
+  </figure>
 </section>
 
 <section class="game w" id="winball">
@@ -262,7 +267,6 @@
     <div class="lead">
       <h2 class="sr">WinBall</h2>
       <p class="big">Version 2.0 is out, rebuilt from the ground up.</p>
-      <a class="clay" href="https://play.google.com/store/apps/details?id=com.scanlyne.winball">Get it on Google Play</a>
       <p class="note" id="spotsay" role="status">Tap the ball and keep it up.</p>
     </div>
     <div class="stand">
@@ -275,45 +279,45 @@
       <button class="ball" type="button" aria-label="Kick the ball"><i></i></button>
     </div>
   </div>
-  <div class="bento">
+  <div class="in intro">
+    <h3>Online football, small teams, big shots.</h3>
+    <div>
+      <p>Quick Play finds you an online match, from 1v1 up to 4v4. Or open a private room with a code, or play on the same Wi-Fi with no internet at all.</p>
+      <div class="get">
+        <a class="clay" href="https://play.google.com/store/apps/details?id=com.scanlyne.winball">Get it on Google Play</a>
+        <a class="more" href="/winball/">More about WinBall</a>
+      </div>
+    </div>
+  </div>
+  <div class="in match">
     <figure class="film">
-      <video controls playsinline preload="none" poster="/assets/winball/film.webp" width="540" height="960" aria-label="WinBall 2.0 trailer">
+      <video playsinline preload="none" poster="/assets/winball/film.webp" width="540" height="960" aria-label="WinBall 2.0 trailer">
         <source src="/assets/winball/film.mp4" type="video/mp4">
       </video>
-      <figcaption>The 2.0 trailer, filmed in the game. 22 seconds, with music.</figcaption>
+      <button class="go" type="button" aria-label="Play the trailer of WinBall 2.0"></button>
     </figure>
-    <ul class="shots wide" aria-label="Pictures from WinBall 2.0">
-      <li class="full"><img src="/assets/winball/goal.webp" alt="Leo scores for Team A and confetti falls over the pitch" width="1400" height="648" loading="lazy"><span>Score the winner</span></li>
-      <li><img src="/assets/winball/friends.webp" alt="A room with eight players in two teams, ready to start" width="960" height="444" loading="lazy"><span>Fill a room with friends</span></li>
-      <li><img src="/assets/winball/nations.webp" alt="Brazil against Japan, one goal each" width="960" height="444" loading="lazy"><span>Play as a country</span></li>
-      <li><img src="/assets/winball/rink.webp" alt="A pitch with rounded corners and light boards along the wall" width="960" height="444" loading="lazy"><span>Bank it off the walls</span></li>
-      <li><img src="/assets/winball/shootout.webp" alt="A penalty shootout at three all" width="960" height="444" loading="lazy"><span>Settle it on penalties</span></li>
+    <ul class="wides" aria-label="Pictures from WinBall 2.0">
+      <li><img src="/assets/winball/goal.webp" alt="Leo scores for Team A and confetti falls over the pitch" width="1400" height="648" loading="lazy"></li>
+      <li><img src="/assets/winball/friends.webp" alt="A room with eight players in two teams, ready to start" width="960" height="444" loading="lazy"></li>
+      <li><img src="/assets/winball/nations.webp" alt="Brazil against Japan, one goal each" width="960" height="444" loading="lazy"></li>
     </ul>
   </div>
   <div class="in kit">
-    <p class="big">Nine new balls. Which one you get changes from match to match.</p>
-    <ul class="balls" aria-hidden="true">
-    <li><img src="/assets/winball/ball-duo.webp" alt="" width="176" height="176" loading="lazy"></li>
-    <li><img src="/assets/winball/ball-final.webp" alt="" width="176" height="176" loading="lazy"></li>
-    <li><img src="/assets/winball/ball-night.webp" alt="" width="176" height="176" loading="lazy"></li>
-    <li><img src="/assets/winball/ball-blades.webp" alt="" width="176" height="176" loading="lazy"></li>
-    <li><img src="/assets/winball/ball-shards.webp" alt="" width="176" height="176" loading="lazy"></li>
-    <li><img src="/assets/winball/ball-leather.webp" alt="" width="176" height="176" loading="lazy"></li>
-    <li><img src="/assets/winball/ball-beach.webp" alt="" width="176" height="176" loading="lazy"></li>
-    <li><img src="/assets/winball/ball-zigzag.webp" alt="" width="176" height="176" loading="lazy"></li>
-    <li><img src="/assets/winball/ball-dots.webp" alt="" width="176" height="176" loading="lazy"></li>
-    </ul>
-  </div>
-  <div class="in ballrow two">
     <div class="copy">
-      <ul class="facts">
-        <li>Quick Play finds you an online match, from 1v1 up to 4v4</li>
-        <li>Private rooms with a code, or the same Wi-Fi with no internet at all</li>
-        <li>Twelve pitches, by day or under floodlights</li>
-        <li>Boards light up where the ball hits, and the crowd follows the match</li>
-        <li>Smarter bots, and smoother play on 120 Hz screens</li>
+      <h3>Nine balls, twelve pitches.</h3>
+      <p>Which ball you get changes from match to match. Play by day or under floodlights, with boards that light up where the ball hits.</p>
+      <ul class="balls" aria-hidden="true">
+        <li><img src="/assets/winball/ball-duo.webp" alt="" width="176" height="176" loading="lazy"></li>
+        <li><img src="/assets/winball/ball-final.webp" alt="" width="176" height="176" loading="lazy"></li>
+        <li><img src="/assets/winball/ball-night.webp" alt="" width="176" height="176" loading="lazy"></li>
+        <li><img src="/assets/winball/ball-blades.webp" alt="" width="176" height="176" loading="lazy"></li>
+        <li><img src="/assets/winball/ball-shards.webp" alt="" width="176" height="176" loading="lazy"></li>
+        <li><img src="/assets/winball/ball-leather.webp" alt="" width="176" height="176" loading="lazy"></li>
+        <li><img src="/assets/winball/ball-beach.webp" alt="" width="176" height="176" loading="lazy"></li>
+        <li><img src="/assets/winball/ball-zigzag.webp" alt="" width="176" height="176" loading="lazy"></li>
+        <li><img src="/assets/winball/ball-dots.webp" alt="" width="176" height="176" loading="lazy"></li>
       </ul>
-      <p class="when">Free on Google Play, with ads and optional purchases. No pay to win. <a href="/winball/">More about WinBall</a></p>
+      <p class="small">With ads and optional purchases. No pay to win.</p>
     </div>
     <div class="player" role="group" aria-label="WinBall soundtrack">
       <p>Listen to the soundtrack</p>
@@ -330,7 +334,7 @@
 <section class="game s" id="contact">
   <div class="in">
     <h2>Say hello</h2>
-    <p class="big">We build and publish our own games, not client work, so we answer to the people who play them. That includes your email.</p>
+    <p class="big">Scanlyne is a small independent studio. We make our own mobile games, start to finish, and we answer to the people who play them.</p>
     <a class="mail" href="mailto:support@scanlyne.dev">support@scanlyne.dev</a>
   </div>
 </section>
@@ -340,29 +344,34 @@
   <div>
     <div>
       <img src="/assets/scanlyne-logo.png" alt="Scanlyne" width="984" height="190" loading="lazy">
-      <p>Independent mobile games.<br>Scanlyne is the developer name of Kokoro Studio LLC.<br>© 2026 Kokoro Studio LLC. All rights reserved.</p>
+      <p>Scanlyne is the developer name of Kokoro Studio LLC.<br>© 2026 Kokoro Studio LLC. All rights reserved.</p>
     </div>
     <div>
-      <b>Zomplunk, Marblemau, Combobble, Curlabolt</b>
+      <b>Games</b>
+      <a href="/zomplunk/">Zomplunk</a>
+      <a href="/marblemau/">Marblemau</a>
+      <a href="/combobble/">Combobble</a>
+      <a href="/curlabolt/">Curlabolt</a>
+      <a href="/winball/">WinBall</a>
+    </div>
+    <div>
+      <b>Privacy</b>
       <a href="/zomplunk/privacy/">Zomplunk privacy</a>
       <a href="/marblemau/privacy/">Marblemau privacy</a>
       <a href="/combobble/privacy/">Combobble privacy</a>
       <a href="/curlabolt/privacy/">Curlabolt privacy</a>
+      <a href="/privacy">WinBall privacy</a>
     </div>
     <div>
-      <b>WinBall</b>
-      <a href="/privacy">Privacy policy</a>
+      <b>More</b>
       <a href="/terms">Terms of service</a>
       <a href="/delete-account">Data and deletion</a>
+      <a href="https://play.google.com/store/apps/dev?id=8243976441651935076">Google Play</a>
+      <a href="mailto:support@scanlyne.dev">Email us</a>
     </div>
   </div>
 </footer>
 
-<button class="hear" id="hear" type="button" aria-pressed="false" hidden>
-  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z" fill="currentColor"/><path class="wave" d="M16 8.5q2.6 3.5 0 7M18.7 5.8q5 6.200 0 12.400" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="mute" d="M16.500 9.500l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-  <span>Sound is off</span>
-</button>
-
-<script src="/site.js?v=5" defer></script>
+<script src="/site.js?v=7" defer></script>
 </body>
 </html>
