@@ -251,7 +251,7 @@ if (bend) {
   const dir = '/assets/curlabolt/', cv = bend.querySelector('.play'), g = cv.getContext('2d'), key = $('#swipe'), say = $('#bendsay'), box = bend.querySelector('.worlds'), sky = air(bend, 'spring');
   const NAME = ['Golden Valley', 'The Islands', 'The Desert', 'The Highlands', 'The Celestial Stadium'], AIR = ['spring', 'summer', 'sand', 'winter', 'night'], LIGHT = ['none', 'brightness(1.05)', 'none', 'saturate(.9)', 'saturate(.85) brightness(.88)'];
   // Left, top, width and height in parts of the picture's height, columns, pictures. Printed by tools/ui/make_web.py.
-  const MOVE = {kick: [-.2970, .4975, .3585, .5045, 4, 16], high: [-.0250, .5765, .2865, .1350, 4, 16], low: [-.0245, .5805, .2335, .1465, 4, 16], wall: [0.0350, 0.5665, 0.2060, 0.1915, 1, 1]};
+  const MOVE = {kick: [-.3700, .4970, .4340, .5050, 4, 16], high: [-.0390, .5765, .3005, .1450, 4, 16], low: [-.0395, .5805, .2485, .1480, 4, 16], wall: [-.0055, .5670, .2050, .1910, 1, 1]};
   const F = .5 / Math.tan(25 * Math.PI / 180), UP = Math.atan(.0928), CO = Math.cos(UP), SI = Math.sin(UP), SPOT = 11.3, WALL = 5.5, R = .11, FPS = 19, HIT = 8 / FPS;
   const art = {}, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), late = (SPOT - WALL) / SPOT;
   let W = 0, H = 0, P = 1, seen = false, raf = 0, last = 0, mode = 'wait', clock = 0, shot = null, ball, free = null, trail = [], ring = 0, keep, world = 0, row = 0, woke = 0, line = null, ready = false;
